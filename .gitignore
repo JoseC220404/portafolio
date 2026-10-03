@@ -1,0 +1,29 @@
+# Entorno virtual
+.venv/
+venv/
+env/
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# Artefactos del modelo
+*.pkl
+
+# Variables de entorno / secretos
+.env
+
+# macOS
+.DS_Store
+
+# Logs
+*.log
+
+# Tests
+.pytest_cache/
+
+# Editores (opcional pero recomendado)
+.vscode/
+.idea/
