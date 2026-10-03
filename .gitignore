@@ -25,5 +25,12 @@ __pycache__/
 .pytest_cache/
 
 # Editores (opcional pero recomendado)
-.vscode/
+.vscode/*
+!.vscode/settings.json
+!.vscode/extensions.json
 .idea/
+
+# Datos crudos (no versionar, se descargan con backend/data/download.py)
+backend/data/*
+!backend/data/download.py
+!backend/data/.gitkeep
