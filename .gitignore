@@ -34,3 +34,7 @@ __pycache__/
 backend/data/*
 !backend/data/download.py
 !backend/data/.gitkeep
+
+# marimo
+__marimo__/
+.marimo/
