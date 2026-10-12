@@ -1,22 +1,39 @@
 """Entrenamiento del modelo de detección de phishing."""
+
 import time
 from pathlib import Path
 
 import joblib
-
 import numpy as np
 import pandas as pd
-from sklearn.model_selection import GroupShuffleSplit
-
 from sklearn.linear_model import LogisticRegression
-from sklearn.metrics import classification_report, confusion_matrix, roc_auc_score
+from sklearn.metrics import (
+    classification_report,
+    confusion_matrix,
+    f1_score,
+    precision_score,
+    recall_score,
+    roc_auc_score,
+)
+from sklearn.model_selection import GroupShuffleSplit
 from sklearn.preprocessing import StandardScaler
 
 from preprocess import FEATURE_NAMES, extract_features
 
 
 DATA_PATH = Path(__file__).parent.parent / "data" / "PhiUSIIL_Phishing_URL_Dataset.csv"
-CACHE_PATH = Path(__file__).parent.parent/"data" / "features_cache.parquet"
+CACHE_PATH = Path(__file__).parent.parent / "data" / "features_cache.parquet"
+MODEL_PATH = Path(__file__).parent / "model.pkl"
+SCALER_PATH = Path(__file__).parent / "scaler.pkl"
+
+DATASET_FEATURE_COLS = [
+    "URLLength", "DomainLength", "IsDomainIP", "TLDLength", "NoOfSubDomain",
+    "CharContinuationRate", "HasObfuscation", "NoOfObfuscatedChar", "ObfuscationRatio",
+    "NoOfLettersInURL", "LetterRatioInURL", "NoOfDegitsInURL", "DegitRatioInURL",
+    "NoOfEqualsInURL", "NoOfQMarkInURL", "NoOfAmpersandInURL",
+    "NoOfOtherSpecialCharsInURL", "SpacialCharRatioInURL", "IsHTTPS",
+]
+
 
 def load_dataset(path: Path = DATA_PATH) -> pd.DataFrame:
     df = pd.read_csv(path)
@@ -26,109 +43,160 @@ def load_dataset(path: Path = DATA_PATH) -> pd.DataFrame:
     print(f"Distribucion de label:\n{df['label'].value_counts()}")
     return df
 
-def build_features_cache(df: pd.DataFrame, cache_path: Path = CACHE_PATH, force: bool = False,) -> pd.DataFrame:
+
+def build_features_cache(
+    df: pd.DataFrame,
+    cache_path: Path = CACHE_PATH,
+    force: bool = False,
+) -> pd.DataFrame:
     if cache_path.exists() and not force:
         print(f"Cargando cache desde {cache_path}")
         return pd.read_parquet(cache_path)
-    print(f"Extrayendo features de {len(df)} URLs ...")
+
+    print(f"Extrayendo features de {len(df)} URLs...")
     t0 = time.perf_counter()
 
     rows = [extract_features(u) for u in df["URL"]]
     features_df = pd.DataFrame(rows, columns=FEATURE_NAMES)
     features_df["URL"] = df["URL"].values
-    features_df["label"] = df["label"].values
     features_df["Domain"] = df["Domain"].values
+    features_df["label"] = df["label"].values
 
-    elapse = time.perf_counter() - t0
-    print(f"Extraccion Completada en {elapse:.1f}s")
+    elapsed = time.perf_counter() - t0
+    print(f"Extraccion completada en {elapsed:.1f}s")
 
     features_df.to_parquet(cache_path, index=False)
     print(f"Cache guardado en {cache_path}")
     return features_df
 
+
+def build_combined_dataframe(df_raw: pd.DataFrame, cache_df: pd.DataFrame) -> pd.DataFrame:
+    meta = cache_df[["URL", "Domain", "label"]].reset_index(drop=True)
+    ds = df_raw[DATASET_FEATURE_COLS].add_prefix("ds_").reset_index(drop=True)
+    own = cache_df[FEATURE_NAMES].add_prefix("own_").reset_index(drop=True)
+    return pd.concat([meta, ds, own], axis=1)
+
+
 def split_by_domain(
-        feature_df: pd.DataFrame, 
-        test_size: float = 0.2, 
-        random_state: int = 42,) -> tuple[pd.DataFrame, pd.DataFrame]:
-    gss = GroupShuffleSplit(n_splits = 1,
-                            test_size = test_size,
-                            random_state = random_state)
+    features_df: pd.DataFrame,
+    test_size: float = 0.2,
+    random_state: int = 42,
+) -> tuple[pd.DataFrame, pd.DataFrame]:
+    gss = GroupShuffleSplit(n_splits=1, test_size=test_size, random_state=random_state)
     train_idx, test_idx = next(
-        gss.split(X = features_df,
-                  y = features_df["label"],
-                  groups = features_df["Domain"],)
+        gss.split(
+            X=features_df,
+            y=features_df["label"],
+            groups=features_df["Domain"],
+        )
     )
-    train_df = features_df.iloc[train_idx].reset_index(drop = True)
-    test_df = features_df.iloc[test_idx].reset_index(drop = True)
+    assert set(train_idx).isdisjoint(test_idx), "train y test comparten indices"
+    train_df = features_df.iloc[train_idx].reset_index(drop=True)
+    test_df = features_df.iloc[test_idx].reset_index(drop=True)
     return train_df, test_df
 
-def train_baseline(train_df , test_df):
-    X_train = train_df[FEATURE_NAMES]
+
+def train_and_evaluate(
+    train_df: pd.DataFrame,
+    test_df: pd.DataFrame,
+    feature_cols: list,
+    name: str = "model",
+    save_dir: Path | None = None,
+) -> dict:
+    X_train = train_df[feature_cols]
     y_train = train_df["label"]
-    X_test = test_df[FEATURE_NAMES]
+    X_test = test_df[feature_cols]
     y_test = test_df["label"]
 
     scaler = StandardScaler()
-    X_train_scaler = scaler.fit_transform(X_train)
-    X_test_scaler = scaler.transform(X_test)
+    X_train_scaled = scaler.fit_transform(X_train)
+    X_test_scaled = scaler.transform(X_test)
 
     model = LogisticRegression(
-        class_weight = "balanced", 
-        max_iter = 1000,
-        random_state = 42,
+        class_weight="balanced",
+        max_iter=1000,
+        random_state=42,
     )
-
     t0 = time.perf_counter()
-    model.fit(X_train_scaler, y_train)
+    model.fit(X_train_scaled, y_train)
     elapsed = time.perf_counter() - t0
-    print(f"Tiempo de entrenamiento: {elapsed:.2f}s")
 
-    trivial_pred = np.full_like(y_test, fill_value = 1)
-    trivial_acc = (trivial_pred == y_test).mean()
-    print(f"Baseline trivial (siempre legitima): accutacy = {trivial_acc:.4f}")
+    y_pred = model.predict(X_test_scaled)
+    y_proba = model.predict_proba(X_test_scaled)[:, 0]
 
-    train_acc = model.score(X_train_scaler, y_train)
-    test_acc = model.score(X_test_scaler, y_test)
-    print(f"Train accuracy: {train_acc:.4f}")
-    print(f"Test accuracy:{test_acc:.4f}")
-    print(f"Diferencia: {train_acc - test_acc:.4f}")
-
-    y_pred = model.predict(X_test_scaler)
-    y_proba = model.predict_proba(X_test_scaler)[:, 0]
-
-    y_test_phish = (y_test == 0).astype(int)
+    y_phish = (y_test == 0).astype(int)
     y_pred_phish = (y_pred == 0).astype(int)
 
-    print(classification_report(
-        y_test_phish, y_pred_phish,
-        digits = 4,
-        target_names = ["legitima", "phishing"] 
-    ))
-    print(confusion_matrix(y_test_phish, y_pred_phish))
-    print(f"ROC-AUC: {roc_auc_score(y_test_phish, y_proba):.4f}")
+    print(f"[{name}] fit={elapsed:.2f}s  n_features={len(feature_cols)}")
 
-    model_path = Path(__file__).parent / "model.pkl"
-    scaler_path = Path(__file__).parent / "scaler.pkl"
-    joblib.dump(model, model_path)
-    joblib.dump(scaler, scaler_path)
-    print(f"Modelo guardado en {model_path}")
-    print(f"Scaler guardado en {scaler_path}")
-    
-    return model, scaler
+    if save_dir is not None:
+        save_dir = Path(save_dir)
+        joblib.dump(model, save_dir / "model.pkl")
+        joblib.dump(scaler, save_dir / "scaler.pkl")
+        joblib.dump(feature_cols, save_dir / "feature_cols.pkl")
+        print(f"  guardado en {save_dir}\\model.pkl, scaler.pkl, feature_cols.pkl")
+
+    return {
+        "name": name,
+        "n_features": len(feature_cols),
+        "accuracy": (y_pred == y_test).mean(),
+        "precision_phishing": precision_score(y_phish, y_pred_phish),
+        "recall_phishing": recall_score(y_phish, y_pred_phish),
+        "f1_phishing": f1_score(y_phish, y_pred_phish),
+        "roc_auc": roc_auc_score(y_phish, y_proba),
+        "coefficients": dict(zip(feature_cols, model.coef_[0])),
+    }
+
+
+def compare_coefficients(coefs_a: dict, coefs_b: dict) -> pd.DataFrame:
+    rows = []
+    for key_a, val_a in coefs_a.items():
+        base = key_a.replace("ds_", "")
+        key_b = f"own_{base}"
+        if key_b not in coefs_b:
+            continue
+        val_b = coefs_b[key_b]
+        rows.append({
+            "Feature": base,
+            "Coef_A": val_a,
+            "Coef_B": val_b,
+            "Diff_abs": abs(val_a - val_b),
+        })
+    df = pd.DataFrame(rows).sort_values("Diff_abs", ascending=False)
+    return df
 
 
 if __name__ == "__main__":
-    df = load_dataset()
-    features_df = build_features_cache(df, force=True)
+    df_raw = load_dataset()
+    cache_df = build_features_cache(df_raw)
 
-    train_df, test_df = split_by_domain(features_df)
+    combined = build_combined_dataframe(df_raw, cache_df)
+    train_df, test_df = split_by_domain(combined)
 
-    model, scaler = train_baseline(train_df, test_df)
-
-    print(f"\nTrain shape: {train_df.shape}")
+    print(f"Train shape: {train_df.shape}")
     print(f"Test shape:  {test_df.shape}")
     print(f"Dominios en train: {train_df['Domain'].nunique()}")
     print(f"Dominios en test:  {test_df['Domain'].nunique()}")
     print(f"Interseccion:      {len(set(train_df['Domain']) & set(test_df['Domain']))}")
-    print(f"\nDistribucion train:\n{train_df['label'].value_counts(normalize=True)}")
-    print(f"\nDistribucion test:\n{test_df['label'].value_counts(normalize=True)}")
+
+    ds_cols = [f"ds_{c}" for c in DATASET_FEATURE_COLS]
+    own_cols = [f"own_{c}" for c in FEATURE_NAMES]
+
+    result_a = train_and_evaluate(train_df, test_df, ds_cols, name="A (dataset)")
+    result_b = train_and_evaluate(train_df, test_df, own_cols, name="B (own)")
+    result_ab = train_and_evaluate(
+        train_df, test_df, ds_cols + own_cols,
+        name="A+B",
+        save_dir=Path(__file__).parent,
+    )
+
+    results_df = pd.DataFrame([result_a, result_b, result_ab]).drop(columns="coefficients")
+    print()
+    print(results_df.to_string(index=False))
+
+    coef_df = compare_coefficients(
+        result_a["coefficients"],
+        result_b["coefficients"],
+    )
+    print()
+    print(coef_df.to_string(index=False))
