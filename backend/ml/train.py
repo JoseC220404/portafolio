@@ -8,8 +8,6 @@ import numpy as np
 import pandas as pd
 from sklearn.linear_model import LogisticRegression
 from sklearn.metrics import (
-    classification_report,
-    confusion_matrix,
     f1_score,
     precision_score,
     recall_score,
@@ -102,6 +100,7 @@ def train_and_evaluate(
     feature_cols: list,
     name: str = "model",
     save_dir: Path | None = None,
+    save_cols: list | None = None,
 ) -> dict:
     X_train = train_df[feature_cols]
     y_train = train_df["label"]
@@ -133,7 +132,10 @@ def train_and_evaluate(
         save_dir = Path(save_dir)
         joblib.dump(model, save_dir / "model.pkl")
         joblib.dump(scaler, save_dir / "scaler.pkl")
-        joblib.dump(feature_cols, save_dir / "feature_cols.pkl")
+        joblib.dump(
+            save_cols if save_cols is not None else feature_cols,
+            save_dir / "feature_cols.pkl",
+        )
         print(f"  guardado en {save_dir}\\model.pkl, scaler.pkl, feature_cols.pkl")
 
     return {
@@ -183,11 +185,15 @@ if __name__ == "__main__":
     own_cols = [f"own_{c}" for c in FEATURE_NAMES]
 
     result_a = train_and_evaluate(train_df, test_df, ds_cols, name="A (dataset)")
-    result_b = train_and_evaluate(train_df, test_df, own_cols, name="B (own)")
+    result_b = train_and_evaluate(
+        train_df, test_df, own_cols,
+        name="B (own, production)",
+        save_dir=Path(__file__).parent,
+        save_cols=FEATURE_NAMES,
+    )
     result_ab = train_and_evaluate(
         train_df, test_df, ds_cols + own_cols,
-        name="A+B",
-        save_dir=Path(__file__).parent,
+        name="A+B (offline)",
     )
 
     results_df = pd.DataFrame([result_a, result_b, result_ab]).drop(columns="coefficients")
