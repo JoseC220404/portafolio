@@ -1,13 +1,25 @@
 :root {
-    --bg: #0f172a;
-    --surface: #1e293b;
-    --surface-alt: #0f172a;
+    /* Fondos */
+    --bg: #0f172a;           /* fondo de página */
+    --surface: #1e293b;      /* fondo de la card principal */
+    --input-bg: #0f172a;     /* fondo de inputs y bloques hundidos; intencionalmente igual a --bg */
+
+    /* Bordes */
     --border: #334155;
+
+    /* Texto */
     --text: #e2e8f0;
     --text-muted: #94a3b8;
+    --text-soft: #cbd5e1;
+
+    /* Acento */
     --accent: #3b82f6;
     --accent-hover: #2563eb;
+
+    /* Estados */
     --danger: #ef4444;
+    --danger-bg: #450a0a;
+    --danger-text: #fecaca;
     --success: #22c55e;
 }
 
@@ -64,7 +76,7 @@ h1 {
     padding: 0.75rem 1rem;
     border-radius: 8px;
     border: 1px solid var(--border);
-    background: var(--surface-alt);
+    background: var(--input-bg);
     color: var(--text);
     font-size: 0.95rem;
     font-family: inherit;
@@ -107,7 +119,7 @@ h1 {
     padding: 1rem;
     border-radius: 8px;
     border-left: 4px solid var(--border);
-    background: var(--surface-alt);
+    background: var(--input-bg);
     animation: fade-in 0.2s ease;
 }
 
@@ -148,7 +160,7 @@ h1 {
 }
 
 .url-displayed {
-    color: #cbd5e1;
+    color: var(--text-soft);
     font-size: 0.85rem;
     word-break: break-all;
 }
@@ -158,8 +170,8 @@ h1 {
     padding: 1rem;
     border-radius: 8px;
     border-left: 4px solid var(--danger);
-    background: #450a0a;
-    color: #fecaca;
+    background: var(--danger-bg);
+    color: var(--danger-text);
     font-size: 0.9rem;
     animation: fade-in 0.2s ease;
 }

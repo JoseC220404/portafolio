@@ -1,4 +1,8 @@
-const API_URL = "http://127.0.0.1:8000/predict";
+const CONFIG = {
+    API_URL: "http://127.0.0.1:8000/predict",
+    NETWORK_ERROR_MSG: "No se pudo conectar con el servidor. Verifica que la API esté corriendo.",
+    GENERIC_ERROR_MSG: "Algo salió mal procesando tu solicitud.",
+};
 
 const form = document.getElementById("predict-form");
 const input = document.getElementById("url-input");
@@ -14,8 +18,12 @@ form.addEventListener("submit", handleSubmit);
 async function handleSubmit(event) {
     event.preventDefault();
 
+    if (!input.checkValidity()) {
+        input.reportValidity();
+        return;
+    }
+
     const url = input.value.trim();
-    if (!url) return;
 
     setLoading(true);
     hideResult();
@@ -25,14 +33,14 @@ async function handleSubmit(event) {
         const data = await predict(url);
         showResult(data);
     } catch (err) {
-        showError(err.message);
+        handleError(err);
     } finally {
         setLoading(false);
     }
 }
 
 async function predict(url) {
-    const response = await fetch(API_URL, {
+    const response = await fetch(CONFIG.API_URL, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ url }),
@@ -40,10 +48,34 @@ async function predict(url) {
 
     if (!response.ok) {
         const detail = await response.text().catch(() => "");
-        throw new Error(`Error ${response.status}: ${detail || "sin detalles"}`);
+        const error = new Error(`HTTP ${response.status}`);
+        error.status = response.status;
+        error.detail = detail;
+        throw error;
     }
 
     return response.json();
+}
+
+function handleError(err) {
+    console.error("[predict] error:", err);
+
+    if (err instanceof TypeError) {
+        showError(CONFIG.NETWORK_ERROR_MSG);
+        return;
+    }
+
+    if (err.status === 422) {
+        showError("La URL no tiene un formato válido.");
+        return;
+    }
+
+    if (err.status >= 500) {
+        showError("El servidor tuvo un problema. Intenta de nuevo.");
+        return;
+    }
+
+    showError(CONFIG.GENERIC_ERROR_MSG);
 }
 
 function showResult(data) {
