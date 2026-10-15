@@ -2,6 +2,8 @@
 
 from contextlib import asynccontextmanager
 
+from fastapi.middleware.cors import CORSMiddleware
+
 from fastapi import FastAPI
 
 from .import model as ml_model
@@ -18,6 +20,13 @@ app = FastAPI(
     title = "Phishing Detector API",
     version = "0.1.0",
     lifespan = lifespan, 
+)
+
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["*"],
+    allow_methods=["*"],
+    allow_headers=["*"],
 )
 
 @app.get("/health")
