@@ -1,0 +1,32 @@
+# Entornos virtuales
+.venv/
+venv/
+env/
+
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+
+# Datos crudos y cachés (se descargan con backend/data/download.py)
+backend/data/*
+!backend/data/download.py
+!backend/data/.gitkeep
+
+# Los artefactos del modelo SÍ se versionan: pesan < 5 KB y hacen que
+# la API funcione justo después de clonar, sin reentrenar.
+
+# Marimo
+__marimo__/
+.marimo/
+
+# Secretos y entorno
+.env
+.env.*
+
+# OS / editores
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/

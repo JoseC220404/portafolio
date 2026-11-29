@@ -1,0 +1,23 @@
+url,label,nota
+https://www.google.com,1,homepage
+https://google.com,1,sin www
+https://www.amazon.com,1,homepage
+https://amazon.com,1,sin www
+https://amazon.com/orders/123,1,con path
+https://github.com,1,homepage
+https://github.com/torvalds,1,perfil
+https://github.com/JoseC220404/portafolio,1,repositorio
+https://en.wikipedia.org/wiki/Phishing,1,articulo
+https://stackoverflow.com/questions/12345/how-to,1,pregunta
+https://www.uclv.edu.cu/facultades/matematica,1,universidad con path
+https://scholar.google.com/citations?user=abc,1,subdominio con query
+https://www.coursera.org/learn/machine-learning,1,curso
+https://docs.python.org/3/library/urllib.parse.html,1,documentacion
+https://www.paypal.com/signin,1,login legitimo
+http://paypal-secure-login.verify-account.tk/login.php?email=x@y.com,0,phishing con marca
+http://192.168.1.1/admin,0,IP cruda
+https://service-mitld.firebaseapp.com/,0,hosting gratuito
+http://www.teramill.com,0,phishing del dataset
+https://liuy-9a930.web.app/,0,hosting gratuito
+https://ipfs.io/ipfs/qmrvvyr84esa2assw9vvwupqjg,0,phishing solo en el path (fuera de alcance)
+https://bit.ly/3xYzAbC,0,acortador (fuera de alcance)

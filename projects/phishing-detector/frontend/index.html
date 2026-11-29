@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Detector de URLs de phishing con Machine Learning y capa de reputación. Proyecto de portafolio.">
+    <title>Phishing Detector · Portafolio</title>
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+<body>
+    <main class="container">
+        <header class="header">
+            <div class="eyebrow">ML · SEGURIDAD · FASTAPI</div>
+            <h1>Phishing Detector</h1>
+            <p class="subtitle">
+                Pega una URL y compara el veredicto del modelo con una capa de
+                reputación sobre dominios conocidos.
+            </p>
+        </header>
+
+        <form id="predict-form" class="form">
+            <label for="url-input" class="visually-hidden">URL a analizar</label>
+            <input
+                type="url"
+                id="url-input"
+                name="url"
+                class="input"
+                placeholder="https://ejemplo.com/ruta"
+                autocomplete="off"
+                spellcheck="false"
+                required
+            >
+            <button type="submit" id="submit-btn" class="button">Analizar</button>
+        </form>
+
+        <div class="examples">
+            <span>Prueba:</span>
+            <button type="button" class="chip" data-url="https://github.com/torvalds">GitHub (segura)</button>
+            <button type="button" class="chip" data-url="http://paypal-secure-login.verify-account.tk/login.php">Phishing</button>
+            <button type="button" class="chip" data-url="http://192.168.1.1/admin">IP cruda</button>
+        </div>
+
+        <section id="result" class="result hidden" role="status" aria-live="polite">
+            <div class="result-header">
+                <span id="verdict-badge" class="badge"></span>
+                <span id="confidence-text" class="confidence"></span>
+            </div>
+            <div class="bar" aria-hidden="true"><div id="confidence-bar" class="bar-fill"></div></div>
+            <p id="url-displayed" class="url-displayed"></p>
+            <p id="reason-text" class="reason"></p>
+
+            <details class="details">
+                <summary>Ver 19 features extraídas</summary>
+                <div id="features-grid" class="features-grid"></div>
+            </details>
+        </section>
+
+        <section id="error" class="error hidden" role="alert"></section>
+
+        <footer class="footer">
+            <p>
+                Proyecto de portafolio, no una herramienta de seguridad en
+                producción. Solo analiza el texto de la URL.
+            </p>
+            <p class="footer-links">
+                <a href="https://github.com/JoseC220404/portafolio/tree/main/projects/phishing-detector">Código y modelo card</a>
+            </p>
+        </footer>
+    </main>
+</body>
+</html>

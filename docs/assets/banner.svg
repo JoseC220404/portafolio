@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 300" width="1200" height="300" role="img" aria-label="Portafolio de ingeniería: escudo y red de nodos">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0b1120"/>
+      <stop offset="0.55" stop-color="#111c39"/>
+      <stop offset="1" stop-color="#0b1120"/>
+    </linearGradient>
+    <linearGradient id="line" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#3b82f6" stop-opacity="0"/>
+      <stop offset="0.5" stop-color="#3b82f6" stop-opacity="0.8"/>
+      <stop offset="1" stop-color="#34d399" stop-opacity="0.1"/>
+    </linearGradient>
+    <radialGradient id="glow">
+      <stop offset="0" stop-color="#3b82f6" stop-opacity="0.35"/>
+      <stop offset="1" stop-color="#3b82f6" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <rect width="1200" height="300" fill="url(#bg)"/>
+  <circle cx="180" cy="150" r="170" fill="url(#glow)"/>
+
+  <g stroke="#233252" stroke-width="1" opacity="0.55">
+    <path d="M0 60h1200M0 120h1200M0 180h1200M0 240h1200"/>
+    <path d="M120 0v300M280 0v300M440 0v300M600 0v300M760 0v300M920 0v300M1080 0v300"/>
+  </g>
+
+  <g fill="none" stroke="url(#line)" stroke-width="2">
+    <path d="M300 220 L430 120 L560 190 L700 80 L840 150 L980 70"/>
+    <path d="M300 220 L470 240 L640 170 L800 230 L960 190"/>
+    <path d="M430 120 L470 240M560 190 L640 170M700 80 L800 230M840 150 L960 190"/>
+  </g>
+
+  <g fill="#3b82f6">
+    <circle cx="430" cy="120" r="5"/><circle cx="560" cy="190" r="5"/>
+    <circle cx="700" cy="80" r="5"/><circle cx="840" cy="150" r="5"/>
+    <circle cx="980" cy="70" r="5"/>
+  </g>
+  <g fill="#34d399">
+    <circle cx="300" cy="220" r="6"/><circle cx="470" cy="240" r="5"/>
+    <circle cx="640" cy="170" r="5"/><circle cx="800" cy="230" r="5"/>
+    <circle cx="960" cy="190" r="5"/>
+  </g>
+
+  <g transform="translate(150 150)">
+    <path d="M0 -72 64 -48v42c0 42-27 66-64 84-37-18-64-42-64-84v-42Z"
+          fill="#3b82f6" fill-opacity="0.12" stroke="#60a5fa" stroke-width="4"/>
+    <path d="m-26 0 18 18 36-42" fill="none" stroke="#34d399"
+          stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+</svg>

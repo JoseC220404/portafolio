@@ -1,41 +1,36 @@
-# Entorno virtual
+# Python
+__pycache__/
+*.py[cod]
 .venv/
 venv/
 env/
-
-# Python
-__pycache__/
-*.pyc
-*.pyo
-*.pyd
-
-# Artefactos del modelo
-*.pkl
-
-# Variables de entorno / secretos
-.env
-
-# macOS
-.DS_Store
-
-# Logs
-*.log
-
-# Tests
 .pytest_cache/
+.ruff_cache/
 
-# Editores (opcional pero recomendado)
-.vscode/*
-!.vscode/settings.json
-!.vscode/extensions.json
+# Node
+node_modules/
+dist/
+build/
+
+# Datos y artefactos pesados (cada proyecto decide qué versionar)
+*.csv
+*.parquet
+*.log
+*.zip
+!projects/phishing-detector/backend/ml/stress_urls.csv
+
+# Secretos
+.env
+.env.*
+*.pem
+id_rsa*
+
+# OS / editores
+.DS_Store
+Thumbs.db
 .idea/
+.vscode/
 
-# Datos crudos (no versionar, se descargan con backend/data/download.py)
-backend/data/*
-!backend/data/download.py
-!backend/data/.gitkeep
-*.pkl
-
-# marimo
+# Marimo
 __marimo__/
 .marimo/

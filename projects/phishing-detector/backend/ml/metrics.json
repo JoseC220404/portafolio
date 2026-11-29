@@ -1,0 +1,90 @@
+{
+  "dataset": "PhiUSIIL Phishing URL Dataset",
+  "rows": 235795,
+  "train_rows": 189074,
+  "test_rows": 46721,
+  "split": "GroupShuffleSplit by Domain (test_size=0.2, random_state=42)",
+  "model": "LogisticRegression(class_weight='balanced', C=1.0, max_iter=1000)",
+  "augmentation": {
+    "copies_per_legit_url": 1,
+    "path_suffixes": [
+      "/about",
+      "/contact",
+      "/products/123",
+      "/services",
+      "/blog/2024/01/post",
+      "/news/latest",
+      "/login",
+      "/signin",
+      "/search?q=test",
+      "/user/profile",
+      "/docs/getting-started",
+      "/api/v1/status",
+      "/category/technology",
+      "/help/faq",
+      "/privacy",
+      "/terms",
+      "/shop/item/42"
+    ],
+    "applies_to": "B+aug (produccion), solo train"
+  },
+  "results": [
+    {
+      "name": "A (dataset)",
+      "n_features": 19,
+      "accuracy": 0.9966824340232444,
+      "precision_phishing": 0.9995930617020194,
+      "recall_phishing": 0.9925750075765228,
+      "f1_phishing": 0.996071672960438,
+      "roc_auc": 0.9985679950571005
+    },
+    {
+      "name": "B (own, sin augmentar)",
+      "n_features": 19,
+      "accuracy": 0.9705057682840693,
+      "precision_phishing": 0.9728897104128158,
+      "recall_phishing": 0.9570663703404384,
+      "f1_phishing": 0.9649131741100982,
+      "roc_auc": 0.987714507132295
+    },
+    {
+      "name": "B+aug (produccion)",
+      "n_features": 19,
+      "accuracy": 0.9467905224631322,
+      "precision_phishing": 0.9708442123585727,
+      "recall_phishing": 0.9015052025457116,
+      "f1_phishing": 0.9348907862343513,
+      "roc_auc": 0.9725255434980026
+    },
+    {
+      "name": "A+B (offline)",
+      "n_features": 38,
+      "accuracy": 0.9967680486290961,
+      "precision_phishing": 0.9996439652103148,
+      "recall_phishing": 0.9927265380341449,
+      "f1_phishing": 0.9961732431131047,
+      "roc_auc": 0.9983780027402044
+    }
+  ],
+  "coefficients_production": {
+    "own_URLLength": -2.0876452565700006,
+    "own_DomainLength": -1.2127562448248326,
+    "own_IsDomainIP": -0.02096783852281185,
+    "own_NoOfSubDomain": -0.9928086378523457,
+    "own_TLDLength": -0.5185716338609178,
+    "own_CharContinuationRate": 0.7880613069228437,
+    "own_HasObfuscation": -1.125989606103744,
+    "own_NoOfObfuscatedChar": -5.127589999415256,
+    "own_ObfuscationRatio": -0.6621482941965762,
+    "own_NoOfLettersInURL": -3.4396885638225103,
+    "own_LetterRatioInURL": 1.0815904095099758,
+    "own_NoOfDegitsInURL": 0.2753718781847853,
+    "own_DegitRatioInURL": -0.41222710927569683,
+    "own_NoOfEqualsInURL": 2.7235934707333596,
+    "own_NoOfQMarkInURL": -0.3213378540861414,
+    "own_NoOfAmpersandInURL": -4.616973665721183,
+    "own_NoOfOtherSpecialCharsInURL": 3.125443700953482,
+    "own_SpacialCharRatioInURL": -0.6296668603886075,
+    "own_IsHTTPS": 5.766129536875602
+  }
+}
