@@ -146,7 +146,6 @@ de este tipo.
 
 ## Pendiente
 
-- Captura reproducible en CI (hoy la captura es manual) y publicación de la demo
-  si el sitio deja de construir solo desde `docs/`.
-- Si se publica: HSTS, cabeceras reales verificadas en producción y revisión de
-  la política CSP con `Report-Only` antes de aplicarla.
+- Captura reproducible en CI (hoy la captura es manual).
+- Si se publica en otro dominio: HSTS, cabeceras reales verificadas en producción
+  y revisión de la política CSP con `Report-Only` antes de aplicarla.

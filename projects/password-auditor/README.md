@@ -34,6 +34,10 @@ penaliza por parecer extraña.
 
 ## Demo
 
+En línea: <https://josec220404.github.io/portafolio/projects/password-auditor/frontend/>
+
+En local:
+
 ```bash
 cd projects/password-auditor
 npm run serve          # node tools/serve.mjs

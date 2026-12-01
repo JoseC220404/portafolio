@@ -18,7 +18,7 @@ los próximos trabajos se añaden aquí, sin crear un repo nuevo por cada demo.
 | Proyecto | Descripción | Stack | Enlaces |
 |---|---|---|---|
 | **Phishing Detector** | Clasificación de URLs con ML interpretable, capa de reputación y análisis de fugas de datos en el dataset. | Python · FastAPI · scikit-learn · JS | [README](projects/phishing-detector/README.md) · [Model card](projects/phishing-detector/docs/model_card.md) · [Demo local](projects/phishing-detector/frontend/index.html) |
-| **Password Auditor** | Auditor de fortaleza 100 % local: entropía ajustada por patrones, modelo de 3-gramas y desglose explicable. Sin red ni persistencia. | JavaScript · Node · CSP | [README](projects/password-auditor/README.md) · [Seguridad](projects/password-auditor/docs/05-seguridad.md) · [UI](projects/password-auditor/frontend/index.html) |
+| **Password Auditor** | Auditor de fortaleza 100 % local: entropía ajustada por patrones, modelo de 3-gramas y desglose explicable. Sin red ni persistencia. | JavaScript · Node · CSP | [README](projects/password-auditor/README.md) · [Seguridad](projects/password-auditor/docs/05-seguridad.md) · [Demo](https://josec220404.github.io/portafolio/projects/password-auditor/frontend/) |
 
 ## Qué se puede esperar de estos proyectos
 

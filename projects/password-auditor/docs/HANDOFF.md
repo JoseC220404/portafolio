@@ -179,8 +179,11 @@ Resumen:
 - `Makefile`: targets `test-auditor` y `run-auditor`; `ci` incluye las pruebas del
   auditor.
 
-Opcional, no bloqueante: publicar la demo en Pages (hoy el sitio solo publica
-`docs/`), job de despliegue y captura reproducible en CI.
+Demo publicada: `.github/workflows/pages.yml` ensambla `docs/` + `frontend/` + `src/`
+en un artefacto y despliega con Pages (build_type `workflow`). URL:
+`https://josec220404.github.io/portafolio/projects/password-auditor/frontend/`.
+
+Opcional, no bloqueante: captura reproducible en CI.
 
 ## Limitaciones conocidas
 
