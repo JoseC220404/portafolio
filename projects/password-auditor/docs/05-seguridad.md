@@ -93,6 +93,11 @@ La CSP del HTML (`<meta>`) es defensa en profundidad, pero `frame-ancestors`,
 cabecera HTTP. `tools/serve.mjs` las envía; cualquier despliegue estático debe
 replicarlas.
 
+La demo pública en GitHub Pages se sirve **sin cabeceras propias** porque Pages
+no las permite: allí solo aplica la CSP del `<meta>`, sin `frame-ancestors`,
+`X-Frame-Options` ni `Permissions-Policy`. Para producción, usar un host que
+permita definirlas.
+
 ```nginx
 add_header Content-Security-Policy "default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'none'; font-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'" always;
 add_header X-Content-Type-Options "nosniff" always;

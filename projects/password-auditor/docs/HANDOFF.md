@@ -182,6 +182,7 @@ Resumen:
 Demo publicada: `.github/workflows/pages.yml` ensambla `docs/` + `frontend/` + `src/`
 en un artefacto y despliega con Pages (build_type `workflow`). URL:
 `https://josec220404.github.io/portafolio/projects/password-auditor/frontend/`.
+Pages no permite cabeceras propias: en la demo solo aplica la CSP del `<meta>`.
 
 Opcional, no bloqueante: captura reproducible en CI.
 
