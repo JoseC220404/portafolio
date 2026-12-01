@@ -3,7 +3,7 @@
 # Portafolio · JoseC220404
 
 [![CI](https://github.com/JoseC220404/portafolio/actions/workflows/ci.yml/badge.svg)](https://github.com/JoseC220404/portafolio/actions/workflows/ci.yml)
-![Projects](https://img.shields.io/badge/projects-1-3b82f6)
+![Projects](https://img.shields.io/badge/projects-2-3b82f6)
 ![License](https://img.shields.io/badge/license-MIT-green)
 
 Repositorio único para mis proyectos: cada carpeta dentro de [`projects/`](projects/) es
@@ -18,6 +18,7 @@ los próximos trabajos se añaden aquí, sin crear un repo nuevo por cada demo.
 | Proyecto | Descripción | Stack | Enlaces |
 |---|---|---|---|
 | **Phishing Detector** | Clasificación de URLs con ML interpretable, capa de reputación y análisis de fugas de datos en el dataset. | Python · FastAPI · scikit-learn · JS | [README](projects/phishing-detector/README.md) · [Model card](projects/phishing-detector/docs/model_card.md) · [Demo local](projects/phishing-detector/frontend/index.html) |
+| **Password Auditor** | Auditor de fortaleza 100 % local: entropía ajustada por patrones, modelo de 3-gramas y desglose explicable. Sin red ni persistencia. | JavaScript · Node · CSP | [README](projects/password-auditor/README.md) · [Seguridad](projects/password-auditor/docs/05-seguridad.md) · [UI](projects/password-auditor/frontend/index.html) |
 
 ## Qué se puede esperar de estos proyectos
 
@@ -25,8 +26,8 @@ los próximos trabajos se añaden aquí, sin crear un repo nuevo por cada demo.
   la distribución del dataset, no solo una métrica bonita.
 - **Código ejecutable:** artefactos versionados, dependencias fijadas,
   `requirements-dev.txt` y comandos de reinstall/reentrenamiento documentados.
-- **Calidad:** tests automatizados (51 en el proyecto actual), CI en GitHub Actions
-  y decisiones técnicas explicadas en `docs/`.
+- **Calidad:** tests automatizados (101 entre los dos proyectos), CI en GitHub
+  Actions y decisiones técnicas explicadas en `docs/`.
 - **Interfaz cuidada:** demos sin frameworks, accesibles y con la salida
   explicada, para que cualquier revisor pueda verificar el resultado.
 
@@ -37,9 +38,14 @@ portafolio/
 ├── docs/                       # sitio estático de GitHub Pages
 ├── projects/
 │   ├── README.md               # cómo añadir un proyecto nuevo
-│   └── phishing-detector/      # proyecto 01
-│       ├── backend/
+│   ├── phishing-detector/      # proyecto 01
+│   │   ├── backend/
+│   │   ├── frontend/
+│   │   ├── docs/
+│   │   └── tests/
+│   └── password-auditor/       # proyecto 02
 │       ├── frontend/
+│       ├── src/
 │       ├── docs/
 │       └── tests/
 ├── .github/workflows/ci.yml
@@ -49,7 +55,7 @@ portafolio/
 ## Añadir un proyecto nuevo
 
 Copiar la estructura de [`projects/README.md`](projects/README.md), crear
-`projects/<nombre>/` con README, tests y requirements, y añadir una fila a la
+`projects/<nombre>/` con README, tests y dependencias, y añadir una fila a la
 tabla de arriba y una tarjeta en `docs/index.html`. La CI descubre los tests
 de todos los proyectos automáticamente.
 

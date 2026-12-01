@@ -26,5 +26,7 @@ projects/<nombre>/
 
 - Nombres en `kebab-case`, en inglés.
 - Dependencias fijadas con `==` en `requirements.txt`.
+- Proyectos Node usan `package.json`, `npm test` y `tools/serve.mjs`
+  (ver `password-auditor`), sin dependencias en runtime.
 - Nada de credenciales ni datasets crudos: `.env` y `*.csv` grandes se ignoran.
 - Todo resultado reportable lleva su comando de reproducción.

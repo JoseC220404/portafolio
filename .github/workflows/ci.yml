@@ -31,3 +31,17 @@ jobs:
       - name: Run out-of-distribution evaluation
         run: python ml/evaluate.py
         working-directory: projects/phishing-detector/backend
+
+  password-auditor:
+    name: Password auditor tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Run node tests
+        run: npm test
+        working-directory: projects/password-auditor

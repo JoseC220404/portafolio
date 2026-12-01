@@ -50,6 +50,7 @@ main { max-width: 960px; margin: 0 auto; padding: 0 1.5rem 4rem; }
     background: var(--surface); border: 1px solid var(--border);
     border-radius: 14px; padding: 1.75rem;
 }
+.card + .card { margin-top: 1rem; }
 .card-head { display: flex; justify-content: space-between; align-items: center; }
 .tag { color: var(--success); font-size: 0.7rem; font-weight: 700; letter-spacing: 0.14em; }
 .year { color: var(--muted); font-size: 0.8rem; }

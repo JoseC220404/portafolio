@@ -1,12 +1,14 @@
 PROJECT := projects/phishing-detector
 BACKEND := $(PROJECT)/backend
+AUDITOR := projects/password-auditor
 VENV ?= $(BACKEND)/.venv
 PYTHON := $(VENV)/bin/python
 
-.PHONY: help install test train evaluate run-api run-frontend ci
+.PHONY: help install test train evaluate run-api run-frontend test-auditor run-auditor ci
 
 help:
-	@echo "Targets: install test train evaluate run-api run-frontend ci"
+	@echo "Phishing Detector: install test train evaluate run-api run-frontend"
+	@echo "Password Auditor:  test-auditor run-auditor (requiere Node >= 20)"
 
 install:
 	python3 -m venv $(VENV)
@@ -27,4 +29,10 @@ run-api:
 run-frontend:
 	cd $(PROJECT)/frontend && python3 -m http.server 5500
 
-ci: test evaluate
+test-auditor:
+	cd $(AUDITOR) && npm test
+
+run-auditor:
+	cd $(AUDITOR) && npm run serve
+
+ci: test evaluate test-auditor

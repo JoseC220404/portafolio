@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'none'; font-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'"
+    />
+    <meta name="referrer" content="no-referrer" />
+    <meta name="color-scheme" content="dark light" />
+    <title>Auditor de contraseñas · 100 % local</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="style.css" />
+    <script type="module" src="app.js"></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#password">Ir al campo de contraseña</a>
+
+    <main class="page">
+      <header class="page__header">
+        <h1>Auditor de contraseñas</h1>
+        <p class="page__subtitle">
+          Entropía ajustada por patrones y un modelo de 3-gramas, todo dentro de
+          tu navegador.
+        </p>
+        <p class="privacy" role="note">
+          <span class="privacy__dot" aria-hidden="true"></span>
+          Sin red, sin analítica, sin almacenamiento. Nada sale de esta pestaña.
+        </p>
+      </header>
+
+      <section class="card" aria-labelledby="input-heading">
+        <h2 id="input-heading" class="visually-hidden">Entrada</h2>
+
+        <label class="field__label" for="password">Contraseña a auditar</label>
+        <div class="field">
+          <input
+            id="password"
+            class="field__input"
+            type="password"
+            autocomplete="new-password"
+            spellcheck="false"
+            autocapitalize="none"
+            autocorrect="off"
+            inputmode="text"
+            aria-describedby="field-hint"
+            data-lpignore="true"
+            data-1p-ignore="true"
+            data-bwignore="true"
+          />
+          <button
+            id="toggle-visibility"
+            class="button button--ghost"
+            type="button"
+            aria-pressed="false"
+            aria-controls="password"
+          >
+            Mostrar
+          </button>
+          <button id="clear" class="button button--ghost" type="button">
+            Limpiar
+          </button>
+        </div>
+        <p id="field-hint" class="field__hint">
+          Prueba con una contraseña de ejemplo, nunca con una real. El texto no
+          se registra ni se muestra en el análisis.
+        </p>
+        <noscript>
+          <p class="note note--warn">
+            Esta página necesita JavaScript para ejecutar el motor de análisis en
+            local.
+          </p>
+        </noscript>
+      </section>
+
+      <p id="error" class="note note--error" role="alert" hidden></p>
+
+      <section class="card" aria-labelledby="result-heading">
+        <div class="result__head">
+          <h2 id="result-heading">Resultado</h2>
+          <p
+            id="status"
+            class="status"
+            role="status"
+            aria-live="polite"
+            aria-atomic="true"
+          >
+            Sin evaluar
+          </p>
+        </div>
+
+        <p class="score">
+          <span id="score-value" class="score__value">—</span>
+          <span class="score__unit">/ 100</span>
+          <span id="score-label" class="pill" data-level="0">Sin evaluar</span>
+        </p>
+
+        <div
+          id="meter"
+          class="meter"
+          role="meter"
+          aria-label="Fortaleza de la contraseña"
+          aria-valuemin="0"
+          aria-valuemax="100"
+          aria-valuenow="0"
+          aria-valuetext="Sin evaluar"
+          data-level="0"
+        >
+          <div class="meter__track">
+            <div id="meter-fill" class="meter__fill"></div>
+          </div>
+          <div class="meter__scale" aria-hidden="true">
+            <span>Muy débil</span>
+            <span>Razonable</span>
+            <span>Muy fuerte</span>
+          </div>
+        </div>
+
+        <p id="empty-hint" class="note">
+          Escribe una contraseña para ver el desglose por factores.
+        </p>
+
+        <p id="truncated" class="note note--warn" hidden></p>
+
+        <dl class="stats">
+          <div class="stats__item">
+            <dt>Entropía efectiva</dt>
+            <dd><span id="stat-bits">—</span> bits</dd>
+          </div>
+          <div class="stats__item">
+            <dt>Entropía bruta</dt>
+            <dd><span id="stat-raw">—</span> bits</dd>
+          </div>
+          <div class="stats__item">
+            <dt>Longitud</dt>
+            <dd><span id="stat-length">—</span> caracteres</dd>
+          </div>
+          <div class="stats__item">
+            <dt>Combinaciones estimadas</dt>
+            <dd><span id="stat-guesses">—</span></dd>
+          </div>
+        </dl>
+
+        <div class="grid">
+          <section class="grid__col" aria-labelledby="crack-heading">
+            <h3 id="crack-heading">Tiempo de crackeo</h3>
+            <ul id="crack-times" class="crack"></ul>
+          </section>
+
+          <section class="grid__col" aria-labelledby="factors-heading">
+            <h3 id="factors-heading">Desglose por factores</h3>
+            <ul id="factors" class="factors"></ul>
+          </section>
+        </div>
+
+        <section class="grid__col" aria-labelledby="recs-heading" id="recs-section">
+          <h3 id="recs-heading">Recomendaciones</h3>
+          <ol id="recommendations" class="recs"></ol>
+        </section>
+      </section>
+
+      <footer class="page__footer">
+        <p>
+          Motor local reutilizado desde <code>src/index.js</code>. Código MIT;
+          artefactos de diccionario y modelo bajo CC-BY-SA 4.0.
+          <a href="../src/data/ATTRIBUTION.md">Atribución</a>.
+        </p>
+        <p>
+          Límites: el modelo es estadístico, el navegador no borra memoria de
+          forma segura y el análisis excluye equipos o extensiones comprometidos.
+        </p>
+      </footer>
+    </main>
+  </body>
+</html>
