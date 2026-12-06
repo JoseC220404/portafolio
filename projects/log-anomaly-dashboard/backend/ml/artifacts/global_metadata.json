@@ -1,0 +1,55 @@
+{
+  "level": "global",
+  "feature_cols": [
+    "n_requests",
+    "requests_per_sec",
+    "distinct_ips",
+    "distinct_paths",
+    "path_diversity",
+    "ratio_4xx",
+    "ratio_5xx",
+    "ratio_401_403",
+    "ratio_404",
+    "ratio_post",
+    "ratio_sensitive",
+    "latency_mean",
+    "latency_p95",
+    "latency_std",
+    "bytes_mean",
+    "path_entropy",
+    "ua_entropy",
+    "inter_arrival_mean",
+    "inter_arrival_std",
+    "hour_sin",
+    "hour_cos",
+    "weekday",
+    "is_weekend",
+    "burst_ratio"
+  ],
+  "n_features": 24,
+  "threshold": 0.6310411750999753,
+  "alert_budget": 0.005,
+  "train_size": 6988,
+  "random_state": 42,
+  "score_stats_train": {
+    "min": 0.38039491338601067,
+    "median": 0.4288262245471197,
+    "mean": 0.4389455995664878,
+    "max": 0.7006402150286201
+  },
+  "model": {
+    "class": "IsolationForest",
+    "n_estimators": 200,
+    "max_samples": 256,
+    "contamination": "auto"
+  },
+  "bounds": {
+    "train_end": "2026-01-09T21:34:36",
+    "val_end": "2026-01-10T22:46:18"
+  },
+  "sizes": {
+    "train": 6988,
+    "val": 1479,
+    "test": 1476
+  }
+}

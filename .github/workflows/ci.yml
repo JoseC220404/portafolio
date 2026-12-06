@@ -45,3 +45,41 @@ jobs:
       - name: Run node tests
         run: npm test
         working-directory: projects/password-auditor
+
+  log-anomaly-dashboard:
+    name: Log anomaly dashboard
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.14"
+          cache: pip
+          cache-dependency-path: projects/log-anomaly-dashboard/backend/requirements*.txt
+
+      - name: Install backend dependencies
+        run: python -m pip install -r requirements-dev.txt
+        working-directory: projects/log-anomaly-dashboard/backend
+
+      - name: Generate deterministic dataset
+        run: python -m loggen
+        working-directory: projects/log-anomaly-dashboard/backend
+
+      - name: Run pytest
+        run: python -m pytest tests -q
+        working-directory: projects/log-anomaly-dashboard/backend
+
+      - name: Lint backend
+        run: python -m ruff check loggen ml app tests
+        working-directory: projects/log-anomaly-dashboard/backend
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: projects/log-anomaly-dashboard/frontend/package-lock.json
+
+      - name: Build frontend
+        run: npm ci && npm run build
+        working-directory: projects/log-anomaly-dashboard/frontend

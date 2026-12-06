@@ -1,0 +1,1228 @@
+{
+  "level": "entity",
+  "params": {
+    "n_estimators": 200,
+    "max_samples": 256,
+    "contamination": "auto",
+    "random_state": 42,
+    "alert_budget": 0.005
+  },
+  "sizes": {
+    "train": 4571,
+    "val": 549,
+    "test": 515
+  },
+  "n_features": 28,
+  "feature_cols": [
+    "n_requests",
+    "requests_per_sec",
+    "distinct_paths",
+    "path_diversity",
+    "distinct_user_agents",
+    "ratio_4xx",
+    "ratio_5xx",
+    "ratio_401_403",
+    "ratio_404",
+    "ratio_post",
+    "ratio_sensitive",
+    "ratio_traversal",
+    "ratio_admin",
+    "latency_mean",
+    "latency_p95",
+    "latency_std",
+    "bytes_mean",
+    "path_entropy",
+    "ua_entropy",
+    "inter_arrival_mean",
+    "inter_arrival_std",
+    "hour_sin",
+    "hour_cos",
+    "weekday",
+    "is_weekend",
+    "ip_prior_windows",
+    "ip_prior_requests",
+    "ip_rate_ratio"
+  ],
+  "iforest_threshold": 0.6625410003446882,
+  "baseline_ewma": {
+    "signals": [
+      "n_requests",
+      "ratio_5xx"
+    ],
+    "span": 60,
+    "threshold": 10.0
+  },
+  "evaluation": {
+    "iforest_threshold": 0.6625410003446882,
+    "baseline_threshold": 10.0,
+    "splits": {
+      "train": {
+        "iforest": {
+          "n": 4571,
+          "n_positive": 314,
+          "n_negative": 4257,
+          "n_alerts": 23,
+          "tp": 23,
+          "fp": 0,
+          "fn": 291,
+          "recall": 0.0732484076433121,
+          "precision": 1.0,
+          "f1": 0.13649851632047477,
+          "fpr_per_1000": 0.0,
+          "alert_rate": 0.005031721723911617,
+          "alerts_per_day": 4.714590747330961,
+          "threshold": 0.6625410003446882,
+          "roc_auc": 0.9862182781750253,
+          "precision_at": {
+            "10": 1.0,
+            "20": 1.0,
+            "50": 1.0
+          }
+        },
+        "baseline_ewma": {
+          "n": 4571,
+          "n_positive": 314,
+          "n_negative": 4257,
+          "n_alerts": 69,
+          "tp": 17,
+          "fp": 52,
+          "fn": 297,
+          "recall": 0.054140127388535034,
+          "precision": 0.2463768115942029,
+          "f1": 0.08877284595300261,
+          "fpr_per_1000": 12.21517500587268,
+          "alert_rate": 0.015095165171734851,
+          "alerts_per_day": 14.143772241992883,
+          "threshold": 10.0,
+          "roc_auc": 0.5686381665866186,
+          "precision_at": {
+            "10": 0.0,
+            "20": 0.1,
+            "50": 0.12
+          }
+        }
+      },
+      "val": {
+        "iforest": {
+          "n": 549,
+          "n_positive": 6,
+          "n_negative": 543,
+          "n_alerts": 4,
+          "tp": 4,
+          "fp": 0,
+          "fn": 2,
+          "recall": 0.6666666666666666,
+          "precision": 1.0,
+          "f1": 0.8,
+          "fpr_per_1000": 0.0,
+          "alert_rate": 0.007285974499089253,
+          "alerts_per_day": 3.8374417055296473,
+          "threshold": 0.6625410003446882,
+          "roc_auc": 1.0,
+          "precision_at": {
+            "10": 0.6,
+            "20": 0.3,
+            "50": 0.12
+          }
+        },
+        "baseline_ewma": {
+          "n": 549,
+          "n_positive": 6,
+          "n_negative": 543,
+          "n_alerts": 5,
+          "tp": 1,
+          "fp": 4,
+          "fn": 5,
+          "recall": 0.16666666666666666,
+          "precision": 0.2,
+          "f1": 0.1818181818181818,
+          "fpr_per_1000": 7.366482504604051,
+          "alert_rate": 0.009107468123861567,
+          "alerts_per_day": 4.796802131912059,
+          "threshold": 10.0,
+          "roc_auc": 0.9717618170656844,
+          "precision_at": {
+            "10": 0.1,
+            "20": 0.2,
+            "50": 0.12
+          }
+        }
+      },
+      "test": {
+        "iforest": {
+          "n": 515,
+          "n_positive": 7,
+          "n_negative": 508,
+          "n_alerts": 0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 7,
+          "recall": 0.0,
+          "precision": 0.0,
+          "f1": 0.0,
+          "fpr_per_1000": 0.0,
+          "alert_rate": 0.0,
+          "alerts_per_day": 0.0,
+          "threshold": 0.6625410003446882,
+          "roc_auc": 1.0,
+          "precision_at": {
+            "10": 0.7,
+            "20": 0.35,
+            "50": 0.14
+          }
+        },
+        "baseline_ewma": {
+          "n": 515,
+          "n_positive": 7,
+          "n_negative": 508,
+          "n_alerts": 5,
+          "tp": 0,
+          "fp": 5,
+          "fn": 7,
+          "recall": 0.0,
+          "precision": 0.0,
+          "f1": 0.0,
+          "fpr_per_1000": 9.84251968503937,
+          "alert_rate": 0.009708737864077669,
+          "alerts_per_day": 4.803202134756504,
+          "threshold": 10.0,
+          "roc_auc": 0.5489313835770528,
+          "precision_at": {
+            "10": 0.0,
+            "20": 0.05,
+            "50": 0.04
+          }
+        }
+      }
+    }
+  },
+  "stability": {
+    "across_seeds": {
+      "split": "test",
+      "k": 50,
+      "seeds": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "pairs": 10,
+      "mean_jaccard": 0.7609816076240759,
+      "min_jaccard": 0.7241379310344828,
+      "max_jaccard": 0.8181818181818182
+    },
+    "across_budgets": {
+      "budgets": [
+        0.001,
+        0.005,
+        0.01,
+        0.05
+      ],
+      "sizes": {
+        "0.0010": 0,
+        "0.0050": 0,
+        "0.0100": 0,
+        "0.0500": 17
+      },
+      "pairwise_jaccard": {
+        "0.0010|0.0050": 1.0,
+        "0.0010|0.0100": 1.0,
+        "0.0010|0.0500": 0.0,
+        "0.0050|0.0100": 1.0,
+        "0.0050|0.0500": 0.0,
+        "0.0100|0.0500": 0.0
+      }
+    },
+    "note": "contamination no se usa para alertar: solo desplaza offset_ de sklearn y no reordena score_samples; el ranking es invariante."
+  },
+  "detection_latency": [
+    {
+      "kind": "traffic_spike",
+      "start": "2026-01-06T10:20:00",
+      "end": "2026-01-06T10:32:00",
+      "injected_windows": 48,
+      "detected_injected_windows": 0,
+      "scenario_recall": 0.0,
+      "alerted": false,
+      "first_alert": null,
+      "latency_windows": null
+    },
+    {
+      "kind": "error_burst_5xx",
+      "start": "2026-01-07T15:05:00",
+      "end": "2026-01-07T15:13:00",
+      "injected_windows": 87,
+      "detected_injected_windows": 13,
+      "scenario_recall": 0.14942528735632185,
+      "alerted": true,
+      "first_alert": "2026-01-07T15:05:00",
+      "latency_windows": 0.0
+    },
+    {
+      "kind": "path_scan",
+      "start": "2026-01-08T03:40:00",
+      "end": "2026-01-08T03:50:00",
+      "injected_windows": 10,
+      "detected_injected_windows": 10,
+      "scenario_recall": 1.0,
+      "alerted": true,
+      "first_alert": "2026-01-08T03:40:00",
+      "latency_windows": 0.0
+    },
+    {
+      "kind": "credential_stuffing",
+      "start": "2026-01-09T09:40:00",
+      "end": "2026-01-09T09:55:00",
+      "injected_windows": 169,
+      "detected_injected_windows": 0,
+      "scenario_recall": 0.0,
+      "alerted": false,
+      "first_alert": null,
+      "latency_windows": null
+    },
+    {
+      "kind": "data_exfiltration",
+      "start": "2026-01-10T03:10:00",
+      "end": "2026-01-10T03:16:00",
+      "injected_windows": 6,
+      "detected_injected_windows": 4,
+      "scenario_recall": 0.6666666666666666,
+      "alerted": true,
+      "first_alert": "2026-01-10T03:10:00",
+      "latency_windows": 0.0
+    },
+    {
+      "kind": "id_enumeration",
+      "start": "2026-01-11T22:15:00",
+      "end": "2026-01-11T22:22:00",
+      "injected_windows": 7,
+      "detected_injected_windows": 0,
+      "scenario_recall": 0.0,
+      "alerted": false,
+      "first_alert": null,
+      "latency_windows": null
+    }
+  ],
+  "detection_latency_by_budget": {
+    "0.02": [
+      {
+        "kind": "traffic_spike",
+        "start": "2026-01-06T10:20:00",
+        "end": "2026-01-06T10:32:00",
+        "injected_windows": 48,
+        "detected_injected_windows": 12,
+        "scenario_recall": 0.25,
+        "alerted": true,
+        "first_alert": "2026-01-06T10:20:00",
+        "latency_windows": 0.0
+      },
+      {
+        "kind": "error_burst_5xx",
+        "start": "2026-01-07T15:05:00",
+        "end": "2026-01-07T15:13:00",
+        "injected_windows": 87,
+        "detected_injected_windows": 70,
+        "scenario_recall": 0.8045977011494253,
+        "alerted": true,
+        "first_alert": "2026-01-07T15:05:00",
+        "latency_windows": 0.0
+      },
+      {
+        "kind": "path_scan",
+        "start": "2026-01-08T03:40:00",
+        "end": "2026-01-08T03:50:00",
+        "injected_windows": 10,
+        "detected_injected_windows": 10,
+        "scenario_recall": 1.0,
+        "alerted": true,
+        "first_alert": "2026-01-08T03:40:00",
+        "latency_windows": 0.0
+      },
+      {
+        "kind": "credential_stuffing",
+        "start": "2026-01-09T09:40:00",
+        "end": "2026-01-09T09:55:00",
+        "injected_windows": 169,
+        "detected_injected_windows": 0,
+        "scenario_recall": 0.0,
+        "alerted": false,
+        "first_alert": null,
+        "latency_windows": null
+      },
+      {
+        "kind": "data_exfiltration",
+        "start": "2026-01-10T03:10:00",
+        "end": "2026-01-10T03:16:00",
+        "injected_windows": 6,
+        "detected_injected_windows": 6,
+        "scenario_recall": 1.0,
+        "alerted": true,
+        "first_alert": "2026-01-10T03:10:00",
+        "latency_windows": 0.0
+      },
+      {
+        "kind": "id_enumeration",
+        "start": "2026-01-11T22:15:00",
+        "end": "2026-01-11T22:22:00",
+        "injected_windows": 7,
+        "detected_injected_windows": 3,
+        "scenario_recall": 0.42857142857142855,
+        "alerted": true,
+        "first_alert": "2026-01-11T22:15:00",
+        "latency_windows": 0.0
+      }
+    ],
+    "0.03": [
+      {
+        "kind": "traffic_spike",
+        "start": "2026-01-06T10:20:00",
+        "end": "2026-01-06T10:32:00",
+        "injected_windows": 48,
+        "detected_injected_windows": 39,
+        "scenario_recall": 0.8125,
+        "alerted": true,
+        "first_alert": "2026-01-06T10:20:00",
+        "latency_windows": 0.0
+      },
+      {
+        "kind": "error_burst_5xx",
+        "start": "2026-01-07T15:05:00",
+        "end": "2026-01-07T15:13:00",
+        "injected_windows": 87,
+        "detected_injected_windows": 85,
+        "scenario_recall": 0.9770114942528736,
+        "alerted": true,
+        "first_alert": "2026-01-07T15:05:00",
+        "latency_windows": 0.0
+      },
+      {
+        "kind": "path_scan",
+        "start": "2026-01-08T03:40:00",
+        "end": "2026-01-08T03:50:00",
+        "injected_windows": 10,
+        "detected_injected_windows": 10,
+        "scenario_recall": 1.0,
+        "alerted": true,
+        "first_alert": "2026-01-08T03:40:00",
+        "latency_windows": 0.0
+      },
+      {
+        "kind": "credential_stuffing",
+        "start": "2026-01-09T09:40:00",
+        "end": "2026-01-09T09:55:00",
+        "injected_windows": 169,
+        "detected_injected_windows": 2,
+        "scenario_recall": 0.011834319526627219,
+        "alerted": true,
+        "first_alert": "2026-01-09T09:45:00",
+        "latency_windows": 5.0
+      },
+      {
+        "kind": "data_exfiltration",
+        "start": "2026-01-10T03:10:00",
+        "end": "2026-01-10T03:16:00",
+        "injected_windows": 6,
+        "detected_injected_windows": 6,
+        "scenario_recall": 1.0,
+        "alerted": true,
+        "first_alert": "2026-01-10T03:10:00",
+        "latency_windows": 0.0
+      },
+      {
+        "kind": "id_enumeration",
+        "start": "2026-01-11T22:15:00",
+        "end": "2026-01-11T22:22:00",
+        "injected_windows": 7,
+        "detected_injected_windows": 7,
+        "scenario_recall": 1.0,
+        "alerted": true,
+        "first_alert": "2026-01-11T22:15:00",
+        "latency_windows": 0.0
+      }
+    ],
+    "0.05": [
+      {
+        "kind": "traffic_spike",
+        "start": "2026-01-06T10:20:00",
+        "end": "2026-01-06T10:32:00",
+        "injected_windows": 48,
+        "detected_injected_windows": 48,
+        "scenario_recall": 1.0,
+        "alerted": true,
+        "first_alert": "2026-01-06T10:20:00",
+        "latency_windows": 0.0
+      },
+      {
+        "kind": "error_burst_5xx",
+        "start": "2026-01-07T15:05:00",
+        "end": "2026-01-07T15:13:00",
+        "injected_windows": 87,
+        "detected_injected_windows": 87,
+        "scenario_recall": 1.0,
+        "alerted": true,
+        "first_alert": "2026-01-07T15:05:00",
+        "latency_windows": 0.0
+      },
+      {
+        "kind": "path_scan",
+        "start": "2026-01-08T03:40:00",
+        "end": "2026-01-08T03:50:00",
+        "injected_windows": 10,
+        "detected_injected_windows": 10,
+        "scenario_recall": 1.0,
+        "alerted": true,
+        "first_alert": "2026-01-08T03:40:00",
+        "latency_windows": 0.0
+      },
+      {
+        "kind": "credential_stuffing",
+        "start": "2026-01-09T09:40:00",
+        "end": "2026-01-09T09:55:00",
+        "injected_windows": 169,
+        "detected_injected_windows": 48,
+        "scenario_recall": 0.28402366863905326,
+        "alerted": true,
+        "first_alert": "2026-01-09T09:40:00",
+        "latency_windows": 0.0
+      },
+      {
+        "kind": "data_exfiltration",
+        "start": "2026-01-10T03:10:00",
+        "end": "2026-01-10T03:16:00",
+        "injected_windows": 6,
+        "detected_injected_windows": 6,
+        "scenario_recall": 1.0,
+        "alerted": true,
+        "first_alert": "2026-01-10T03:10:00",
+        "latency_windows": 0.0
+      },
+      {
+        "kind": "id_enumeration",
+        "start": "2026-01-11T22:15:00",
+        "end": "2026-01-11T22:22:00",
+        "injected_windows": 7,
+        "detected_injected_windows": 7,
+        "scenario_recall": 1.0,
+        "alerted": true,
+        "first_alert": "2026-01-11T22:15:00",
+        "latency_windows": 0.0
+      }
+    ]
+  },
+  "threshold_sweep_test": {
+    "iforest": [
+      {
+        "budget": 0.001,
+        "threshold": 0.730564276340377,
+        "n_alerts": 0,
+        "recall": 0.0,
+        "precision": 0.0,
+        "fpr_per_1000": 0.0,
+        "alerts_per_day": 0.0,
+        "precision_at_10": 0.7
+      },
+      {
+        "budget": 0.005,
+        "threshold": 0.6625410003446882,
+        "n_alerts": 0,
+        "recall": 0.0,
+        "precision": 0.0,
+        "fpr_per_1000": 0.0,
+        "alerts_per_day": 0.0,
+        "precision_at_10": 0.7
+      },
+      {
+        "budget": 0.01,
+        "threshold": 0.6487269228628557,
+        "n_alerts": 0,
+        "recall": 0.0,
+        "precision": 0.0,
+        "fpr_per_1000": 0.0,
+        "alerts_per_day": 0.0,
+        "precision_at_10": 0.7
+      },
+      {
+        "budget": 0.02,
+        "threshold": 0.6284136189562658,
+        "n_alerts": 3,
+        "recall": 0.42857142857142855,
+        "precision": 1.0,
+        "fpr_per_1000": 0.0,
+        "alerts_per_day": 2.8819212808539025,
+        "precision_at_10": 0.7
+      },
+      {
+        "budget": 0.03,
+        "threshold": 0.5919120386369374,
+        "n_alerts": 8,
+        "recall": 1.0,
+        "precision": 0.875,
+        "fpr_per_1000": 1.968503937007874,
+        "alerts_per_day": 7.685123415610407,
+        "precision_at_10": 0.7
+      },
+      {
+        "budget": 0.05,
+        "threshold": 0.5507787942282214,
+        "n_alerts": 17,
+        "recall": 1.0,
+        "precision": 0.4117647058823529,
+        "fpr_per_1000": 19.68503937007874,
+        "alerts_per_day": 16.330887258172115,
+        "precision_at_10": 0.7
+      }
+    ],
+    "baseline_ewma": [
+      {
+        "budget": 0.001,
+        "threshold": 10.0,
+        "n_alerts": 5,
+        "recall": 0.0,
+        "precision": 0.0,
+        "fpr_per_1000": 9.84251968503937,
+        "alerts_per_day": 4.803202134756504,
+        "precision_at_10": 0.0
+      },
+      {
+        "budget": 0.005,
+        "threshold": 10.0,
+        "n_alerts": 5,
+        "recall": 0.0,
+        "precision": 0.0,
+        "fpr_per_1000": 9.84251968503937,
+        "alerts_per_day": 4.803202134756504,
+        "precision_at_10": 0.0
+      },
+      {
+        "budget": 0.01,
+        "threshold": 10.0,
+        "n_alerts": 5,
+        "recall": 0.0,
+        "precision": 0.0,
+        "fpr_per_1000": 9.84251968503937,
+        "alerts_per_day": 4.803202134756504,
+        "precision_at_10": 0.0
+      },
+      {
+        "budget": 0.02,
+        "threshold": 6.64971316799467,
+        "n_alerts": 7,
+        "recall": 0.0,
+        "precision": 0.0,
+        "fpr_per_1000": 13.779527559055119,
+        "alerts_per_day": 6.724482988659107,
+        "precision_at_10": 0.0
+      },
+      {
+        "budget": 0.03,
+        "threshold": 4.05486478590637,
+        "n_alerts": 12,
+        "recall": 0.0,
+        "precision": 0.0,
+        "fpr_per_1000": 23.62204724409449,
+        "alerts_per_day": 11.52768512341561,
+        "precision_at_10": 0.0
+      },
+      {
+        "budget": 0.05,
+        "threshold": 2.7955166437164696,
+        "n_alerts": 19,
+        "recall": 0.0,
+        "precision": 0.0,
+        "fpr_per_1000": 37.40157480314961,
+        "alerts_per_day": 18.252168112074717,
+        "precision_at_10": 0.0
+      }
+    ]
+  },
+  "top_anomalies_test": [
+    {
+      "window_id": "20260111T221500|203.0.113.179",
+      "window_start": "2026-01-11T22:15:00",
+      "entity": "203.0.113.179",
+      "score": 0.6406560563082773,
+      "is_alert": false,
+      "is_anomalous": true,
+      "injected_kinds": "id_enumeration",
+      "top_features": [
+        {
+          "feature": "ip_rate_ratio",
+          "contribution": 0.04416818176347903,
+          "value": 19.0,
+          "reference": 1.7832402234636873
+        },
+        {
+          "feature": "requests_per_sec",
+          "contribution": 0.04221359071096431,
+          "value": 0.31666666666666665,
+          "reference": 0.03333333333333333
+        },
+        {
+          "feature": "path_entropy",
+          "contribution": 0.04116882813540934,
+          "value": 4.247927513443585,
+          "reference": 1.0
+        }
+      ]
+    },
+    {
+      "window_id": "20260111T221600|203.0.113.179",
+      "window_start": "2026-01-11T22:16:00",
+      "entity": "203.0.113.179",
+      "score": 0.631609176135798,
+      "is_alert": false,
+      "is_anomalous": true,
+      "injected_kinds": "id_enumeration",
+      "top_features": [
+        {
+          "feature": "path_entropy",
+          "contribution": 0.043860420663193844,
+          "value": 4.169925001442312,
+          "reference": 1.0
+        },
+        {
+          "feature": "requests_per_sec",
+          "contribution": 0.04081857998213434,
+          "value": 0.3,
+          "reference": 0.03333333333333333
+        },
+        {
+          "feature": "distinct_paths",
+          "contribution": 0.040337689441959146,
+          "value": 18.0,
+          "reference": 2.0
+        }
+      ]
+    },
+    {
+      "window_id": "20260111T221800|203.0.113.179",
+      "window_start": "2026-01-11T22:18:00",
+      "entity": "203.0.113.179",
+      "score": 0.6301707598378898,
+      "is_alert": false,
+      "is_anomalous": true,
+      "injected_kinds": "id_enumeration",
+      "top_features": [
+        {
+          "feature": "requests_per_sec",
+          "contribution": 0.04259353241297281,
+          "value": 0.31666666666666665,
+          "reference": 0.03333333333333333
+        },
+        {
+          "feature": "path_entropy",
+          "contribution": 0.04020499419906287,
+          "value": 4.247927513443585,
+          "reference": 1.0
+        },
+        {
+          "feature": "n_requests",
+          "contribution": 0.04010946650415692,
+          "value": 19.0,
+          "reference": 2.0
+        }
+      ]
+    },
+    {
+      "window_id": "20260111T221900|203.0.113.179",
+      "window_start": "2026-01-11T22:19:00",
+      "entity": "203.0.113.179",
+      "score": 0.628074055468765,
+      "is_alert": false,
+      "is_anomalous": true,
+      "injected_kinds": "id_enumeration",
+      "top_features": [
+        {
+          "feature": "path_entropy",
+          "contribution": 0.04291109590559827,
+          "value": 4.169925001442312,
+          "reference": 1.0
+        },
+        {
+          "feature": "requests_per_sec",
+          "contribution": 0.04264989368785832,
+          "value": 0.3,
+          "reference": 0.03333333333333333
+        },
+        {
+          "feature": "distinct_paths",
+          "contribution": 0.039912981916517265,
+          "value": 18.0,
+          "reference": 2.0
+        }
+      ]
+    },
+    {
+      "window_id": "20260111T221700|203.0.113.179",
+      "window_start": "2026-01-11T22:17:00",
+      "entity": "203.0.113.179",
+      "score": 0.6236921675798245,
+      "is_alert": false,
+      "is_anomalous": true,
+      "injected_kinds": "id_enumeration",
+      "top_features": [
+        {
+          "feature": "path_entropy",
+          "contribution": 0.042245609545290996,
+          "value": 4.087462841250339,
+          "reference": 1.0
+        },
+        {
+          "feature": "requests_per_sec",
+          "contribution": 0.04117115986104025,
+          "value": 0.2833333333333333,
+          "reference": 0.03333333333333333
+        },
+        {
+          "feature": "distinct_paths",
+          "contribution": 0.040408201554834156,
+          "value": 17.0,
+          "reference": 2.0
+        }
+      ]
+    },
+    {
+      "window_id": "20260111T222100|203.0.113.179",
+      "window_start": "2026-01-11T22:21:00",
+      "entity": "203.0.113.179",
+      "score": 0.612500872741132,
+      "is_alert": false,
+      "is_anomalous": true,
+      "injected_kinds": "id_enumeration",
+      "top_features": [
+        {
+          "feature": "path_entropy",
+          "contribution": 0.04429776616112091,
+          "value": 4.169925001442312,
+          "reference": 1.0
+        },
+        {
+          "feature": "requests_per_sec",
+          "contribution": 0.041592383698499935,
+          "value": 0.3,
+          "reference": 0.03333333333333333
+        },
+        {
+          "feature": "distinct_paths",
+          "contribution": 0.03892333403156101,
+          "value": 18.0,
+          "reference": 2.0
+        }
+      ]
+    },
+    {
+      "window_id": "20260111T222000|203.0.113.179",
+      "window_start": "2026-01-11T22:20:00",
+      "entity": "203.0.113.179",
+      "score": 0.611920428918176,
+      "is_alert": false,
+      "is_anomalous": true,
+      "injected_kinds": "id_enumeration",
+      "top_features": [
+        {
+          "feature": "path_entropy",
+          "contribution": 0.043573675473718376,
+          "value": 4.087462841250339,
+          "reference": 1.0
+        },
+        {
+          "feature": "requests_per_sec",
+          "contribution": 0.04097382011477968,
+          "value": 0.2833333333333333,
+          "reference": 0.03333333333333333
+        },
+        {
+          "feature": "distinct_paths",
+          "contribution": 0.039839089911652636,
+          "value": 17.0,
+          "reference": 2.0
+        }
+      ]
+    },
+    {
+      "window_id": "20260111T092600|203.0.113.84",
+      "window_start": "2026-01-11T09:26:00",
+      "entity": "203.0.113.84",
+      "score": 0.5956167167077224,
+      "is_alert": false,
+      "is_anomalous": false,
+      "injected_kinds": "",
+      "top_features": [
+        {
+          "feature": "bytes_mean",
+          "contribution": 0.049851062696133264,
+          "value": 955324.3333333334,
+          "reference": 8893.0
+        },
+        {
+          "feature": "latency_std",
+          "contribution": 0.036272582724859226,
+          "value": 457.1085319702532,
+          "reference": 31.183409050326752
+        },
+        {
+          "feature": "ip_prior_requests",
+          "contribution": 0.02845806407695728,
+          "value": 7122.0,
+          "reference": 891.0
+        }
+      ]
+    },
+    {
+      "window_id": "20260111T180800|203.0.113.84",
+      "window_start": "2026-01-11T18:08:00",
+      "entity": "203.0.113.84",
+      "score": 0.5771663239105865,
+      "is_alert": false,
+      "is_anomalous": false,
+      "injected_kinds": "",
+      "top_features": [
+        {
+          "feature": "ip_prior_windows",
+          "contribution": 0.023120390710698824,
+          "value": 4652.0,
+          "reference": 691.0
+        },
+        {
+          "feature": "ratio_admin",
+          "contribution": 0.02308660217589531,
+          "value": 0.25,
+          "reference": 0.0
+        },
+        {
+          "feature": "ip_prior_requests",
+          "contribution": 0.022595064244507523,
+          "value": 7509.0,
+          "reference": 891.0
+        }
+      ]
+    },
+    {
+      "window_id": "20260111T110100|203.0.113.84",
+      "window_start": "2026-01-11T11:01:00",
+      "entity": "203.0.113.84",
+      "score": 0.5739447731176034,
+      "is_alert": false,
+      "is_anomalous": false,
+      "injected_kinds": "",
+      "top_features": [
+        {
+          "feature": "ip_rate_ratio",
+          "contribution": 0.030192945721306153,
+          "value": 4.933038184836747,
+          "reference": 1.7832402234636873
+        },
+        {
+          "feature": "path_entropy",
+          "contribution": 0.02711349247933481,
+          "value": 3.0,
+          "reference": 1.0
+        },
+        {
+          "feature": "distinct_paths",
+          "contribution": 0.022422836506366672,
+          "value": 8.0,
+          "reference": 2.0
+        }
+      ]
+    },
+    {
+      "window_id": "20260111T191500|203.0.113.84",
+      "window_start": "2026-01-11T19:15:00",
+      "entity": "203.0.113.84",
+      "score": 0.5711022124136851,
+      "is_alert": false,
+      "is_anomalous": false,
+      "injected_kinds": "",
+      "top_features": [
+        {
+          "feature": "ratio_sensitive",
+          "contribution": 0.03851338012272376,
+          "value": 0.5,
+          "reference": 0.0
+        },
+        {
+          "feature": "ratio_admin",
+          "contribution": 0.031891545896028606,
+          "value": 0.5,
+          "reference": 0.0
+        },
+        {
+          "feature": "ratio_4xx",
+          "contribution": 0.03038950350940517,
+          "value": 0.5,
+          "reference": 0.0
+        }
+      ]
+    },
+    {
+      "window_id": "20260111T125400|203.0.113.84",
+      "window_start": "2026-01-11T12:54:00",
+      "entity": "203.0.113.84",
+      "score": 0.5670594397436708,
+      "is_alert": false,
+      "is_anomalous": false,
+      "injected_kinds": "",
+      "top_features": [
+        {
+          "feature": "ratio_sensitive",
+          "contribution": 0.04068248496095306,
+          "value": 0.5,
+          "reference": 0.0
+        },
+        {
+          "feature": "ratio_admin",
+          "contribution": 0.036618752583953196,
+          "value": 0.5,
+          "reference": 0.0
+        },
+        {
+          "feature": "ratio_4xx",
+          "contribution": 0.024981769101003914,
+          "value": 0.5,
+          "reference": 0.0
+        }
+      ]
+    },
+    {
+      "window_id": "20260111T165300|203.0.113.84",
+      "window_start": "2026-01-11T16:53:00",
+      "entity": "203.0.113.84",
+      "score": 0.5658792657627673,
+      "is_alert": false,
+      "is_anomalous": false,
+      "injected_kinds": "",
+      "top_features": [
+        {
+          "feature": "ratio_404",
+          "contribution": 0.05283343695189524,
+          "value": 1.0,
+          "reference": 0.0
+        },
+        {
+          "feature": "ratio_4xx",
+          "contribution": 0.046696576106730836,
+          "value": 1.0,
+          "reference": 0.0
+        },
+        {
+          "feature": "ip_prior_windows",
+          "contribution": 0.03543398144032128,
+          "value": 4621.0,
+          "reference": 691.0
+        }
+      ]
+    },
+    {
+      "window_id": "20260111T192600|203.0.113.84",
+      "window_start": "2026-01-11T19:26:00",
+      "entity": "203.0.113.84",
+      "score": 0.5638390216409104,
+      "is_alert": false,
+      "is_anomalous": false,
+      "injected_kinds": "",
+      "top_features": [
+        {
+          "feature": "ratio_404",
+          "contribution": 0.02814040166051346,
+          "value": 0.3333333333333333,
+          "reference": 0.0
+        },
+        {
+          "feature": "ip_prior_windows",
+          "contribution": 0.02632928623581643,
+          "value": 4701.0,
+          "reference": 691.0
+        },
+        {
+          "feature": "ip_prior_requests",
+          "contribution": 0.02556490885512419,
+          "value": 7593.0,
+          "reference": 891.0
+        }
+      ]
+    },
+    {
+      "window_id": "20260111T095600|203.0.113.84",
+      "window_start": "2026-01-11T09:56:00",
+      "entity": "203.0.113.84",
+      "score": 0.5625948747041809,
+      "is_alert": false,
+      "is_anomalous": false,
+      "injected_kinds": "",
+      "top_features": [
+        {
+          "feature": "bytes_mean",
+          "contribution": 0.05872289971846245,
+          "value": 769144.5,
+          "reference": 8893.0
+        },
+        {
+          "feature": "latency_std",
+          "contribution": 0.034519831099956155,
+          "value": 369.8168465605644,
+          "reference": 31.183409050326752
+        },
+        {
+          "feature": "ip_prior_requests",
+          "contribution": 0.030876592791941992,
+          "value": 7156.0,
+          "reference": 891.0
+        }
+      ]
+    },
+    {
+      "window_id": "20260111T092000|203.0.113.84",
+      "window_start": "2026-01-11T09:20:00",
+      "entity": "203.0.113.84",
+      "score": 0.5581286644577422,
+      "is_alert": false,
+      "is_anomalous": false,
+      "injected_kinds": "",
+      "top_features": [
+        {
+          "feature": "ip_prior_windows",
+          "contribution": 0.02289008889643318,
+          "value": 4386.0,
+          "reference": 691.0
+        },
+        {
+          "feature": "ip_prior_requests",
+          "contribution": 0.022887081580329482,
+          "value": 7107.0,
+          "reference": 891.0
+        },
+        {
+          "feature": "path_entropy",
+          "contribution": 0.022881825903102282,
+          "value": 2.584962500721156,
+          "reference": 1.0
+        }
+      ]
+    },
+    {
+      "window_id": "20260111T110800|203.0.113.84",
+      "window_start": "2026-01-11T11:08:00",
+      "entity": "203.0.113.84",
+      "score": 0.5577370317502234,
+      "is_alert": false,
+      "is_anomalous": false,
+      "injected_kinds": "",
+      "top_features": [
+        {
+          "feature": "ratio_sensitive",
+          "contribution": 0.03920299024919183,
+          "value": 0.5,
+          "reference": 0.0
+        },
+        {
+          "feature": "ratio_admin",
+          "contribution": 0.03428485328343811,
+          "value": 0.5,
+          "reference": 0.0
+        },
+        {
+          "feature": "ratio_4xx",
+          "contribution": 0.031226818118802457,
+          "value": 0.5,
+          "reference": 0.0
+        }
+      ]
+    },
+    {
+      "window_id": "20260111T094100|203.0.113.84",
+      "window_start": "2026-01-11T09:41:00",
+      "entity": "203.0.113.84",
+      "score": 0.5481329296275886,
+      "is_alert": false,
+      "is_anomalous": false,
+      "injected_kinds": "",
+      "top_features": [
+        {
+          "feature": "ip_prior_requests",
+          "contribution": 0.03498519370032804,
+          "value": 7141.0,
+          "reference": 891.0
+        },
+        {
+          "feature": "ratio_404",
+          "contribution": 0.02938298737662226,
+          "value": 0.25,
+          "reference": 0.0
+        },
+        {
+          "feature": "ip_prior_windows",
+          "contribution": 0.025932040308613513,
+          "value": 4403.0,
+          "reference": 691.0
+        }
+      ]
+    },
+    {
+      "window_id": "20260111T101700|203.0.113.84",
+      "window_start": "2026-01-11T10:17:00",
+      "entity": "203.0.113.84",
+      "score": 0.5381104732214149,
+      "is_alert": false,
+      "is_anomalous": false,
+      "injected_kinds": "",
+      "top_features": [
+        {
+          "feature": "ratio_404",
+          "contribution": 0.03831672500575378,
+          "value": 0.6666666666666666,
+          "reference": 0.0
+        },
+        {
+          "feature": "ip_prior_requests",
+          "contribution": 0.031877434872805366,
+          "value": 7180.0,
+          "reference": 891.0
+        },
+        {
+          "feature": "ip_prior_windows",
+          "contribution": 0.026726262403356404,
+          "value": 4426.0,
+          "reference": 691.0
+        }
+      ]
+    },
+    {
+      "window_id": "20260111T191100|203.0.113.59",
+      "window_start": "2026-01-11T19:11:00",
+      "entity": "203.0.113.59",
+      "score": 0.5371005304446552,
+      "is_alert": false,
+      "is_anomalous": false,
+      "injected_kinds": "",
+      "top_features": [
+        {
+          "feature": "bytes_mean",
+          "contribution": 0.061010046715637645,
+          "value": 489255.0,
+          "reference": 8893.0
+        },
+        {
+          "feature": "latency_std",
+          "contribution": 0.031108777428466405,
+          "value": 347.6136936313068,
+          "reference": 31.183409050326752
+        },
+        {
+          "feature": "latency_p95",
+          "contribution": 0.030245524763576226,
+          "value": 524.42,
+          "reference": 87.42999999999999
+        }
+      ]
+    }
+  ],
+  "caveats": [
+    "val/test tienen 6-7 ventanas anómalas (entidad): las métricas de generalización son indicativas, no concluyentes.",
+    "El ground truth es sintético; no demuestra rendimiento en logs reales.",
+    "El umbral se calibró sobre train; deriva de concepto exige reentrenar.",
+    "El periodo de train concentra escenarios extremos (6.9 % de ventanas anómalas frente a 1.4 % en test); el umbral estático resulta conservador. El barrido de presupuesto cuantifica esa transferencia.",
+    "ROC-AUC es diagnóstico; la métrica de despliegue es el ranking top-k."
+  ]
+}

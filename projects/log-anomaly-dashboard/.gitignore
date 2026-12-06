@@ -1,0 +1,14 @@
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+frontend/node_modules/
+frontend/dist/
+
+# Datos generados (reproducibles con `python -m loggen`).
+# Los artefactos de backend/ml/artifacts/ SÍ se versionan: son pequeños y
+# permiten arrancar la API sin reentrenar.
+backend/data/*
+!backend/data/.gitkeep

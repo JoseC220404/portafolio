@@ -1,14 +1,21 @@
 PROJECT := projects/phishing-detector
 BACKEND := $(PROJECT)/backend
 AUDITOR := projects/password-auditor
-VENV ?= $(BACKEND)/.venv
+LOG_PROJECT := projects/log-anomaly-dashboard
+LOG_BACKEND := $(LOG_PROJECT)/backend
+LOG_FRONTEND := $(LOG_PROJECT)/frontend
+VENV ?= $(CURDIR)/$(BACKEND)/.venv
 PYTHON := $(VENV)/bin/python
+LOG_VENV ?= $(CURDIR)/$(LOG_BACKEND)/.venv
+LOG_PYTHON := $(LOG_VENV)/bin/python
 
-.PHONY: help install test train evaluate run-api run-frontend test-auditor run-auditor ci
+.PHONY: help install test train evaluate run-api run-frontend test-auditor run-auditor \
+	log-install log-data log-train log-test log-lint log-api log-frontend log-build ci
 
 help:
 	@echo "Phishing Detector: install test train evaluate run-api run-frontend"
 	@echo "Password Auditor:  test-auditor run-auditor (requiere Node >= 20)"
+	@echo "Log Anomaly:       log-install log-data log-train log-test log-lint log-api log-frontend log-build (Node 22.12+)"
 
 install:
 	python3 -m venv $(VENV)
@@ -35,4 +42,29 @@ test-auditor:
 run-auditor:
 	cd $(AUDITOR) && npm run serve
 
-ci: test evaluate test-auditor
+log-install:
+	python3 -m venv $(LOG_VENV)
+	$(LOG_PYTHON) -m pip install -r $(LOG_BACKEND)/requirements-dev.txt
+
+log-data:
+	cd $(LOG_BACKEND) && $(LOG_PYTHON) -m loggen
+
+log-train:
+	cd $(LOG_BACKEND) && $(LOG_PYTHON) -m ml.train
+
+log-test:
+	cd $(LOG_BACKEND) && $(LOG_PYTHON) -m pytest tests -q
+
+log-lint:
+	cd $(LOG_BACKEND) && $(LOG_PYTHON) -m ruff check loggen ml app tests
+
+log-api:
+	cd $(LOG_BACKEND) && $(LOG_PYTHON) -m uvicorn app.main:app --reload
+
+log-frontend:
+	cd $(LOG_FRONTEND) && npm install && npm run dev
+
+log-build:
+	cd $(LOG_FRONTEND) && npm install && npm run build
+
+ci: test evaluate test-auditor log-test log-lint log-build
