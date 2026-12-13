@@ -1,0 +1,23 @@
+name: ai-dynamic-planner
+
+services:
+  backend:
+    build:
+      context: ./backend
+    image: ai-dynamic-planner-backend
+    ports:
+      - "8000:8000"
+    restart: unless-stopped
+
+  frontend:
+    build:
+      context: ./frontend
+      args:
+        VITE_API_URL: /api
+    image: ai-dynamic-planner-frontend
+    depends_on:
+      backend:
+        condition: service_healthy
+    ports:
+      - "5173:80"
+    restart: unless-stopped

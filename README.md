@@ -3,8 +3,8 @@
 # Portafolio · JoseC220404
 
 [![CI](https://github.com/JoseC220404/portafolio/actions/workflows/ci.yml/badge.svg)](https://github.com/JoseC220404/portafolio/actions/workflows/ci.yml)
-![Projects](https://img.shields.io/badge/projects-3-3b82f6)
-![Tests](https://img.shields.io/badge/tests-162-22c55e)
+![Projects](https://img.shields.io/badge/projects-4-3b82f6)
+![Tests](https://img.shields.io/badge/tests-176-22c55e)
 ![License](https://img.shields.io/badge/license-MIT-green)
 
 Repositorio único para mis proyectos: cada carpeta dentro de [`projects/`](projects/) es
@@ -21,6 +21,7 @@ los próximos trabajos se añaden aquí, sin crear un repo nuevo por cada demo.
 | **Phishing Detector** | Clasificación de URLs con ML interpretable, capa de reputación y análisis de fugas de datos en el dataset. | Python · FastAPI · scikit-learn · JS | [README](projects/phishing-detector/README.md) · [Model card](projects/phishing-detector/docs/model_card.md) · [Demo local](projects/phishing-detector/frontend/index.html) |
 | **Password Auditor** | Auditor de fortaleza 100 % local: entropía ajustada por patrones, modelo de 3-gramas y desglose explicable. Sin red ni persistencia. | JavaScript · Node · CSP | [README](projects/password-auditor/README.md) · [Seguridad](projects/password-auditor/docs/05-seguridad.md) · [Demo](https://josec220404.github.io/portafolio/projects/password-auditor/frontend/) |
 | **Log Anomaly Dashboard** | Detección no supervisada de anomalías en logs web con Isolation Forest, alertas top-k diarias y explicación por feature. | Python · FastAPI · scikit-learn · React · Chart.js | [README](projects/log-anomaly-dashboard/README.md) · [Modelo](projects/log-anomaly-dashboard/docs/03-modelo-evaluacion.md) · [Demo local](projects/log-anomaly-dashboard/frontend) |
+| **AI Dynamic Planner** | Planificador RCPSP con IA predictiva y replanificación ante disrupciones (tareas congeladas), Monte Carlo, Gantt comparativo y Docker. | Python · FastAPI · scikit-learn · React · Docker | [README](projects/ai-dynamic-planner/README.md) · [Estado](projects/ai-dynamic-planner/PROJECT_STATE.md) |
 
 ## Qué se puede esperar de estos proyectos
 
@@ -28,7 +29,7 @@ los próximos trabajos se añaden aquí, sin crear un repo nuevo por cada demo.
   la distribución del dataset, no solo una métrica bonita.
 - **Código ejecutable:** artefactos versionados, dependencias fijadas,
   `requirements-dev.txt` y comandos de reinstall/reentrenamiento documentados.
-- **Calidad:** tests automatizados (162 entre los tres proyectos), CI en GitHub
+- **Calidad:** tests automatizados (176 entre los cuatro proyectos), CI en GitHub
   Actions y decisiones técnicas explicadas en `docs/`.
 - **Interfaz cuidada:** demos sin frameworks, accesibles y con la salida
   explicada, para que cualquier revisor pueda verificar el resultado.

@@ -8,14 +8,21 @@ VENV ?= $(CURDIR)/$(BACKEND)/.venv
 PYTHON := $(VENV)/bin/python
 LOG_VENV ?= $(CURDIR)/$(LOG_BACKEND)/.venv
 LOG_PYTHON := $(LOG_VENV)/bin/python
+PLANNER := projects/ai-dynamic-planner
+PLANNER_BACKEND := $(PLANNER)/backend
+PLANNER_FRONTEND := $(PLANNER)/frontend
+PLANNER_VENV ?= $(CURDIR)/$(PLANNER_BACKEND)/.venv
+PLANNER_PYTHON := $(PLANNER_VENV)/bin/python
 
 .PHONY: help install test train evaluate run-api run-frontend test-auditor run-auditor \
-	log-install log-data log-train log-test log-lint log-api log-frontend log-build ci
+	log-install log-data log-train log-test log-lint log-api log-frontend log-build \
+	planner-install planner-test planner-build planner-up planner-down ci
 
 help:
 	@echo "Phishing Detector: install test train evaluate run-api run-frontend"
 	@echo "Password Auditor:  test-auditor run-auditor (requiere Node >= 20)"
 	@echo "Log Anomaly:       log-install log-data log-train log-test log-lint log-api log-frontend log-build (Node 22.12+)"
+	@echo "AI Dynamic Planner: planner-install planner-test planner-build planner-up planner-down"
 
 install:
 	python3 -m venv $(VENV)
@@ -67,4 +74,20 @@ log-frontend:
 log-build:
 	cd $(LOG_FRONTEND) && npm install && npm run build
 
-ci: test evaluate test-auditor log-test log-lint log-build
+planner-install:
+	python3 -m venv $(PLANNER_VENV)
+	$(PLANNER_PYTHON) -m pip install -r $(PLANNER_BACKEND)/requirements-dev.txt
+
+planner-test:
+	cd $(PLANNER_BACKEND) && $(PLANNER_PYTHON) -m pytest -q
+
+planner-build:
+	cd $(PLANNER_FRONTEND) && npm ci && npm run build
+
+planner-up:
+	cd $(PLANNER) && docker compose up --build -d
+
+planner-down:
+	cd $(PLANNER) && docker compose down
+
+ci: test evaluate test-auditor log-test log-lint log-build planner-test planner-build
