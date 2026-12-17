@@ -1,0 +1,13 @@
+# Direct dependencies, pinned to the versions used in development.
+owlready2==0.51
+pandas==3.1.1
+pyvis==0.3.2
+rdflib==7.6.0
+streamlit==1.67.0
+
+# Fase 10 — API HTTP propia
+fastapi==0.168.2
+uvicorn==0.58.0
+pydantic==2.14.4
+# cliente HTTP para tests de contrato (TestClient)
+httpx==0.29.0

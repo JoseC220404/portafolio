@@ -1,0 +1,392 @@
+<?xml version="1.0"?>
+<rdf:RDF xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+         xmlns:xsd="http://www.w3.org/2001/XMLSchema#"
+         xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#"
+         xmlns:owl="http://www.w3.org/2002/07/owl#"
+         xml:base="http://www.semanticweb.org/alexis/ontologies/2026/11/videojuegos"
+         xmlns="http://www.semanticweb.org/alexis/ontologies/2026/11/videojuegos#">
+
+<owl:Ontology rdf:about="http://www.semanticweb.org/alexis/ontologies/2026/11/videojuegos"/>
+
+<owl:ObjectProperty rdf:about="#perteneceAGenero">
+  <rdfs:domain rdf:resource="#Videojuego"/>
+  <rdfs:range rdf:resource="#Genero"/>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="#desarrolladoPor">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:domain rdf:resource="#Videojuego"/>
+  <rdfs:range rdf:resource="#Desarrollador"/>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="#publicadoPor">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:domain rdf:resource="#Videojuego"/>
+  <rdfs:range rdf:resource="#Publicador"/>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="#disponibleEn">
+  <rdfs:domain rdf:resource="#Videojuego"/>
+  <rdfs:range rdf:resource="#Plataforma"/>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="#apareceEn">
+  <rdfs:domain rdf:resource="#Personaje"/>
+  <rdfs:range rdf:resource="#Videojuego"/>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="#parteDeSaga">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:domain rdf:resource="#Videojuego"/>
+  <rdfs:range rdf:resource="#Saga"/>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="#esSecuelaDe">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#IrreflexiveProperty"/>
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#AsymmetricProperty"/>
+  <rdfs:domain rdf:resource="#Videojuego"/>
+  <rdfs:range rdf:resource="#Videojuego"/>
+  <owl:inverseOf rdf:resource="#esPrecuelaDe"/>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="#esPrecuelaDe">
+  <rdfs:domain rdf:resource="#Videojuego"/>
+  <rdfs:range rdf:resource="#Videojuego"/>
+  <owl:inverseOf rdf:resource="#esSecuelaDe"/>
+</owl:ObjectProperty>
+
+<owl:DatatypeProperty rdf:about="#titulo">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:domain rdf:resource="#Videojuego"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#fechaLanzamiento">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:domain rdf:resource="#Videojuego"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#metacriticScore">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:domain rdf:resource="#Videojuego"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#ratingESRB">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:domain rdf:resource="#Videojuego"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#nombreGenero">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:domain rdf:resource="#Genero"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#descripcion">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:domain rdf:resource="#Genero"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#nombreEstudio">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:domain rdf:resource="#Desarrollador"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#paisOrigen">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:domain rdf:resource="#Desarrollador"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#anioFundacion">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:domain rdf:resource="#Desarrollador"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#esIndependiente">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:domain rdf:resource="#Desarrollador"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#boolean"/>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#nombreEmpresa">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:domain rdf:resource="#Publicador"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#sedeCentral">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:domain rdf:resource="#Publicador"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#nombrePlataforma">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:domain rdf:resource="#Plataforma"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#fabricante">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:domain rdf:resource="#Plataforma"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#nombrePersonaje">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:domain rdf:resource="#Personaje"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#rol">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:domain rdf:resource="#Personaje"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#primeraAparicion">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:domain rdf:resource="#Personaje"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#nombreSaga">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:domain rdf:resource="#Saga"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#universoNarrativo">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:domain rdf:resource="#Saga"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+</owl:DatatypeProperty>
+
+<owl:Class rdf:about="#Videojuego">
+  <rdfs:subClassOf rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+  <rdfs:subClassOf>
+    <owl:Restriction>
+      <owl:onProperty rdf:resource="#desarrolladoPor"/>
+      <owl:cardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">1</owl:cardinality>
+    </owl:Restriction>
+  </rdfs:subClassOf>
+  <rdfs:subClassOf>
+    <owl:Restriction>
+      <owl:onProperty rdf:resource="#perteneceAGenero"/>
+      <owl:someValuesFrom rdf:resource="#Genero"/>
+    </owl:Restriction>
+  </rdfs:subClassOf>
+  <rdfs:subClassOf>
+    <owl:Restriction>
+      <owl:onProperty rdf:resource="#disponibleEn"/>
+      <owl:someValuesFrom rdf:resource="#Plataforma"/>
+    </owl:Restriction>
+  </rdfs:subClassOf>
+</owl:Class>
+
+<owl:Class rdf:about="#Genero">
+  <rdfs:subClassOf rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+</owl:Class>
+
+<owl:Class rdf:about="#Empresa">
+  <rdfs:subClassOf rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+</owl:Class>
+
+<owl:Class rdf:about="#Desarrollador">
+  <rdfs:subClassOf rdf:resource="#Empresa"/>
+</owl:Class>
+
+<owl:Class rdf:about="#Publicador">
+  <rdfs:subClassOf rdf:resource="#Empresa"/>
+</owl:Class>
+
+<owl:Class rdf:about="#Plataforma">
+  <rdfs:subClassOf rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+</owl:Class>
+
+<owl:Class rdf:about="#Personaje">
+  <rdfs:subClassOf rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+</owl:Class>
+
+<owl:Class rdf:about="#Saga">
+  <rdfs:subClassOf rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+</owl:Class>
+
+<owl:Class rdf:about="#EstudioIndie">
+  <rdfs:subClassOf rdf:resource="#Desarrollador"/>
+  <owl:equivalentClass>
+    <owl:Class>
+      <owl:intersectionOf rdf:parseType="Collection">
+        <rdf:Description rdf:about="#Desarrollador"/>
+        <owl:Restriction>
+          <owl:onProperty rdf:resource="#esIndependiente"/>
+          <owl:hasValue rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</owl:hasValue>
+        </owl:Restriction>
+      </owl:intersectionOf>
+    </owl:Class>
+  </owl:equivalentClass>
+</owl:Class>
+
+<owl:Class rdf:about="#JuegoDeSaga">
+  <rdfs:subClassOf rdf:resource="#Videojuego"/>
+  <owl:equivalentClass>
+    <owl:Class>
+      <owl:intersectionOf rdf:parseType="Collection">
+        <rdf:Description rdf:about="#Videojuego"/>
+        <owl:Restriction>
+          <owl:onProperty rdf:resource="#parteDeSaga"/>
+          <owl:someValuesFrom rdf:resource="#Saga"/>
+        </owl:Restriction>
+      </owl:intersectionOf>
+    </owl:Class>
+  </owl:equivalentClass>
+</owl:Class>
+
+<owl:NamedIndividual rdf:about="#RPG">
+  <rdf:type rdf:resource="#Genero"/>
+  <nombreGenero rdf:datatype="http://www.w3.org/2001/XMLSchema#string">RPG</nombreGenero>
+  <descripcion rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Progresión de personajes y narrativa extensa.</descripcion>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Aventura">
+  <rdf:type rdf:resource="#Genero"/>
+  <nombreGenero rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Aventura</nombreGenero>
+  <descripcion rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Exploración y resolución de acertijos narrativos.</descripcion>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#PC">
+  <rdf:type rdf:resource="#Plataforma"/>
+  <nombrePlataforma rdf:datatype="http://www.w3.org/2001/XMLSchema#string">PC</nombrePlataforma>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#PlayStation_3">
+  <rdf:type rdf:resource="#Plataforma"/>
+  <nombrePlataforma rdf:datatype="http://www.w3.org/2001/XMLSchema#string">PlayStation 3</nombrePlataforma>
+  <fabricante rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Sony</fabricante>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#PlayStation_4">
+  <rdf:type rdf:resource="#Plataforma"/>
+  <nombrePlataforma rdf:datatype="http://www.w3.org/2001/XMLSchema#string">PlayStation 4</nombrePlataforma>
+  <fabricante rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Sony</fabricante>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#FromSoftware">
+  <rdf:type rdf:resource="#Desarrollador"/>
+  <nombreEstudio rdf:datatype="http://www.w3.org/2001/XMLSchema#string">FromSoftware</nombreEstudio>
+  <paisOrigen rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Japón</paisOrigen>
+  <anioFundacion rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1986</anioFundacion>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#ThatGameCompany">
+  <rdf:type rdf:resource="#Desarrollador"/>
+  <nombreEstudio rdf:datatype="http://www.w3.org/2001/XMLSchema#string">ThatGameCompany</nombreEstudio>
+  <paisOrigen rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Estados Unidos</paisOrigen>
+  <anioFundacion rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2006</anioFundacion>
+  <esIndependiente rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</esIndependiente>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Namco_Bandai_Games">
+  <rdf:type rdf:resource="#Publicador"/>
+  <nombreEmpresa rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Namco Bandai Games</nombreEmpresa>
+  <sedeCentral rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Tokio, Japón</sedeCentral>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Saga_Dark_Souls">
+  <rdf:type rdf:resource="#Saga"/>
+  <nombreSaga rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Dark Souls</nombreSaga>
+  <universoNarrativo rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Edad del Fuego (Lordran, Drangleic, Lothric)</universoNarrativo>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Dark_Souls">
+  <rdf:type rdf:resource="#Videojuego"/>
+  <desarrolladoPor rdf:resource="#FromSoftware"/>
+  <publicadoPor rdf:resource="#Namco_Bandai_Games"/>
+  <disponibleEn rdf:resource="#PlayStation_3"/>
+  <disponibleEn rdf:resource="#PC"/>
+  <perteneceAGenero rdf:resource="#RPG"/>
+  <parteDeSaga rdf:resource="#Saga_Dark_Souls"/>
+  <titulo rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Dark Souls</titulo>
+  <fechaLanzamiento rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2011</fechaLanzamiento>
+  <metacriticScore rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">89</metacriticScore>
+  <ratingESRB rdf:datatype="http://www.w3.org/2001/XMLSchema#string">M</ratingESRB>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Dark_Souls_II">
+  <rdf:type rdf:resource="#Videojuego"/>
+  <desarrolladoPor rdf:resource="#FromSoftware"/>
+  <publicadoPor rdf:resource="#Namco_Bandai_Games"/>
+  <disponibleEn rdf:resource="#PlayStation_3"/>
+  <disponibleEn rdf:resource="#PC"/>
+  <perteneceAGenero rdf:resource="#RPG"/>
+  <parteDeSaga rdf:resource="#Saga_Dark_Souls"/>
+  <esSecuelaDe rdf:resource="#Dark_Souls"/>
+  <titulo rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Dark Souls II</titulo>
+  <fechaLanzamiento rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2014</fechaLanzamiento>
+  <metacriticScore rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">91</metacriticScore>
+  <ratingESRB rdf:datatype="http://www.w3.org/2001/XMLSchema#string">T</ratingESRB>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Dark_Souls_III">
+  <rdf:type rdf:resource="#Videojuego"/>
+  <desarrolladoPor rdf:resource="#FromSoftware"/>
+  <publicadoPor rdf:resource="#Namco_Bandai_Games"/>
+  <disponibleEn rdf:resource="#PlayStation_4"/>
+  <disponibleEn rdf:resource="#PC"/>
+  <perteneceAGenero rdf:resource="#RPG"/>
+  <parteDeSaga rdf:resource="#Saga_Dark_Souls"/>
+  <esSecuelaDe rdf:resource="#Dark_Souls_II"/>
+  <titulo rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Dark Souls III</titulo>
+  <fechaLanzamiento rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2016</fechaLanzamiento>
+  <metacriticScore rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">89</metacriticScore>
+  <ratingESRB rdf:datatype="http://www.w3.org/2001/XMLSchema#string">M</ratingESRB>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Journey">
+  <rdf:type rdf:resource="#Videojuego"/>
+  <desarrolladoPor rdf:resource="#ThatGameCompany"/>
+  <disponibleEn rdf:resource="#PlayStation_3"/>
+  <perteneceAGenero rdf:resource="#Aventura"/>
+  <titulo rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Journey</titulo>
+  <fechaLanzamiento rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2012</fechaLanzamiento>
+  <metacriticScore rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">92</metacriticScore>
+  <ratingESRB rdf:datatype="http://www.w3.org/2001/XMLSchema#string">E</ratingESRB>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Solaire_de_Astora">
+  <rdf:type rdf:resource="#Personaje"/>
+  <apareceEn rdf:resource="#Dark_Souls"/>
+  <nombrePersonaje rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Solaire de Astora</nombrePersonaje>
+  <rol rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Personaje secundario</rol>
+  <primeraAparicion rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Dark Souls (2011)</primeraAparicion>
+</owl:NamedIndividual>
+
+<owl:AllDifferent>
+  <owl:distinctMembers rdf:parseType="Collection">
+    <rdf:Description rdf:about="#Dark_Souls"/>
+    <rdf:Description rdf:about="#Dark_Souls_II"/>
+    <rdf:Description rdf:about="#Dark_Souls_III"/>
+    <rdf:Description rdf:about="#Journey"/>
+  </owl:distinctMembers>
+</owl:AllDifferent>
+
+<owl:AllDisjointClasses>
+  <owl:members rdf:parseType="Collection">
+    <rdf:Description rdf:about="#Videojuego"/>
+    <rdf:Description rdf:about="#Genero"/>
+    <rdf:Description rdf:about="#Plataforma"/>
+    <rdf:Description rdf:about="#Personaje"/>
+    <rdf:Description rdf:about="#Saga"/>
+    <rdf:Description rdf:about="#Empresa"/>
+  </owl:members>
+</owl:AllDisjointClasses>
+
+
+</rdf:RDF>

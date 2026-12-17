@@ -1,0 +1,4 @@
+# Solo para la suite de tests (mockea LLM y Neo4j; no necesita servicios vivos)
+fastapi==0.168.2
+pydantic==2.14.4
+httpx==0.29.0

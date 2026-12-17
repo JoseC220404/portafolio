@@ -1,0 +1,1183 @@
+{
+  "meta": {
+    "modelo": "qwen2.5-coder:3b",
+    "corridas_por_cq": 3,
+    "fecha": "2026-11-23T21:58:58.536908",
+    "verdad_referencia": "consultas Cypher directas (fase5)"
+  },
+  "precision_por_cq": {
+    "CQ1": {
+      "estricta": 0.6666666666666666,
+      "laxa": 0.6666666666666666
+    },
+    "CQ2": {
+      "estricta": 1.0,
+      "laxa": 1.0
+    },
+    "CQ3": {
+      "estricta": 1.0,
+      "laxa": 1.0
+    },
+    "CQ4": {
+      "estricta": 1.0,
+      "laxa": 1.0
+    },
+    "CQ5": {
+      "estricta": 1.0,
+      "laxa": 1.0
+    },
+    "CQ6": {
+      "estricta": 1.0,
+      "laxa": 1.0
+    },
+    "CQ7": {
+      "estricta": 1.0,
+      "laxa": 1.0
+    },
+    "CQ8": {
+      "estricta": 1.0,
+      "laxa": 1.0
+    },
+    "CQ9": {
+      "estricta": 1.0,
+      "laxa": 1.0
+    },
+    "CQ10": {
+      "estricta": 1.0,
+      "laxa": 1.0
+    }
+  },
+  "precision_global": {
+    "estricta": 0.9666666666666667,
+    "laxa": 0.9666666666666667
+  },
+  "latencia": {
+    "llm_media_s": 8.362666666666666,
+    "db_media_ms": 6.1066666666666665
+  },
+  "corridas_con_escudo": 4,
+  "corridas_con_entity_linking": 3,
+  "detalle": {
+    "CQ1": [
+      {
+        "estricta": true,
+        "laxa": true,
+        "n_filas": 1,
+        "intentos": 5,
+        "t_llm": 37.98,
+        "t_db_ms": 11.8,
+        "t_total": 38.09,
+        "rechazos_escudo": 4,
+        "rechazos_detalle": [
+          "patrón imposible: (Desarrollador)-[:PERTENECE_A_GENERO]->(Genero) — esa relación no sale de Desarrollador. Reintenta.",
+          "la pregunta menciona 'FromSoftware' pero tu consulta no la filtra: incluye el patrón correspondiente a 'FromSoftware'. Reintenta.",
+          "patrón imposible: (Desarrollador)-[:PERTENECE_A_GENERO]->(Genero) — esa relación no sale de Desarrollador. Reintenta.",
+          "la pregunta menciona 'FromSoftware' pero tu consulta no la filtra: incluye el patrón correspondiente a 'FromSoftware'. Reintenta."
+        ],
+        "correccion_entity_linking": null,
+        "fuera_de_alcance": null,
+        "cypher": "MATCH (v:Videojuego)-[:PERTENECE_A_GENERO]->(g:Genero {nombreGenero: 'RPG'}), (v)-[:DESARROLLADO_POR]->(d:Desarrollador {nombreEstudio: 'FromSoftware'}) WHERE v.fechaLanzamiento > 2015 RETURN v.titulo AS titulo",
+        "filas": [
+          {
+            "titulo": "Dark Souls III"
+          }
+        ]
+      },
+      {
+        "estricta": false,
+        "laxa": false,
+        "n_filas": 0,
+        "intentos": 1,
+        "t_llm": 5.55,
+        "t_db_ms": 11.0,
+        "t_total": 5.61,
+        "rechazos_escudo": 0,
+        "rechazos_detalle": [],
+        "correccion_entity_linking": null,
+        "fuera_de_alcance": null,
+        "cypher": "MATCH (v:Videojuego)-[:DESARROLLADO_POR]->(:Desarrollador {nombreEstudio: 'FromSoftware'}) WHERE v.fechaLanzamiento > 2015 AND v.titulo =~ '.*RPG.*' RETURN v.titulo AS titulo",
+        "filas": []
+      },
+      {
+        "estricta": true,
+        "laxa": true,
+        "n_filas": 1,
+        "intentos": 1,
+        "t_llm": 6.95,
+        "t_db_ms": 3.5,
+        "t_total": 6.96,
+        "rechazos_escudo": 0,
+        "rechazos_detalle": [],
+        "correccion_entity_linking": null,
+        "fuera_de_alcance": null,
+        "cypher": "MATCH (v:Videojuego)-[:PERTENECE_A_GENERO]->(:Genero {nombreGenero: 'RPG'}), (v)-[:DESARROLLADO_POR]->(:Desarrollador {nombreEstudio: 'FromSoftware'}) WHERE v.fechaLanzamiento > 2015 RETURN v.titulo AS titulo",
+        "filas": [
+          {
+            "titulo": "Dark Souls III"
+          }
+        ]
+      }
+    ],
+    "CQ2": [
+      {
+        "estricta": true,
+        "laxa": true,
+        "n_filas": 3,
+        "intentos": 1,
+        "t_llm": 4.43,
+        "t_db_ms": 8.2,
+        "t_total": 4.48,
+        "rechazos_escudo": 0,
+        "rechazos_detalle": [],
+        "correccion_entity_linking": "Interpreté 'The Witcher 3' → 'The Witcher 3: Wild Hunt' (nombre canónico del grafo)",
+        "fuera_de_alcance": null,
+        "cypher": "MATCH (v:Videojuego {titulo: 'The Witcher 3: Wild Hunt'})-[:DISPONIBLE_EN]->(p:Plataforma) RETURN p.nombrePlataforma AS plataforma",
+        "filas": [
+          {
+            "plataforma": "PC"
+          },
+          {
+            "plataforma": "PlayStation 4"
+          },
+          {
+            "plataforma": "Xbox One"
+          }
+        ]
+      },
+      {
+        "estricta": true,
+        "laxa": true,
+        "n_filas": 3,
+        "intentos": 1,
+        "t_llm": 3.87,
+        "t_db_ms": 6.5,
+        "t_total": 3.92,
+        "rechazos_escudo": 0,
+        "rechazos_detalle": [],
+        "correccion_entity_linking": "Interpreté 'The Witcher 3' → 'The Witcher 3: Wild Hunt' (nombre canónico del grafo)",
+        "fuera_de_alcance": null,
+        "cypher": "MATCH (v:Videojuego {titulo: 'The Witcher 3: Wild Hunt'})-[:DISPONIBLE_EN]->(p:Plataforma) RETURN p.nombrePlataforma AS plataforma",
+        "filas": [
+          {
+            "plataforma": "PC"
+          },
+          {
+            "plataforma": "PlayStation 4"
+          },
+          {
+            "plataforma": "Xbox One"
+          }
+        ]
+      },
+      {
+        "estricta": true,
+        "laxa": true,
+        "n_filas": 3,
+        "intentos": 1,
+        "t_llm": 3.81,
+        "t_db_ms": 6.7,
+        "t_total": 3.86,
+        "rechazos_escudo": 0,
+        "rechazos_detalle": [],
+        "correccion_entity_linking": "Interpreté 'The Witcher 3' → 'The Witcher 3: Wild Hunt' (nombre canónico del grafo)",
+        "fuera_de_alcance": null,
+        "cypher": "MATCH (v:Videojuego {titulo: 'The Witcher 3: Wild Hunt'})-[:DISPONIBLE_EN]->(p:Plataforma) RETURN p.nombrePlataforma AS plataforma",
+        "filas": [
+          {
+            "plataforma": "PC"
+          },
+          {
+            "plataforma": "PlayStation 4"
+          },
+          {
+            "plataforma": "Xbox One"
+          }
+        ]
+      }
+    ],
+    "CQ3": [
+      {
+        "estricta": true,
+        "laxa": true,
+        "n_filas": 4,
+        "intentos": 1,
+        "t_llm": 5.44,
+        "t_db_ms": 12.6,
+        "t_total": 5.49,
+        "rechazos_escudo": 0,
+        "rechazos_detalle": [],
+        "correccion_entity_linking": null,
+        "fuera_de_alcance": null,
+        "cypher": "MATCH (p:Personaje)-[:APARECE_EN]->(v:Videojuego)-[:PARTE_DE_SAGA]->(:Saga {nombreSaga: 'Final Fantasy'}) RETURN p.nombrePersonaje AS personaje, v.titulo AS juego",
+        "filas": [
+          {
+            "personaje": "Cloud Strife",
+            "juego": "Crisis Core: Final Fantasy VII"
+          },
+          {
+            "personaje": "Cloud Strife",
+            "juego": "Final Fantasy VIII"
+          },
+          {
+            "personaje": "Cloud Strife",
+            "juego": "Final Fantasy VII"
+          },
+          {
+            "personaje": "Cloud Strife",
+            "juego": "Dirge of Cerberus: Final Fantasy VII"
+          }
+        ]
+      },
+      {
+        "estricta": true,
+        "laxa": true,
+        "n_filas": 4,
+        "intentos": 1,
+        "t_llm": 5.22,
+        "t_db_ms": 3.6,
+        "t_total": 5.23,
+        "rechazos_escudo": 0,
+        "rechazos_detalle": [],
+        "correccion_entity_linking": null,
+        "fuera_de_alcance": null,
+        "cypher": "MATCH (p:Personaje)-[:APARECE_EN]->(v:Videojuego)-[:PARTE_DE_SAGA]->(:Saga {nombreSaga: 'Final Fantasy'}) RETURN p.nombrePersonaje AS personaje, v.titulo AS juego",
+        "filas": [
+          {
+            "personaje": "Cloud Strife",
+            "juego": "Crisis Core: Final Fantasy VII"
+          },
+          {
+            "personaje": "Cloud Strife",
+            "juego": "Final Fantasy VIII"
+          },
+          {
+            "personaje": "Cloud Strife",
+            "juego": "Final Fantasy VII"
+          },
+          {
+            "personaje": "Cloud Strife",
+            "juego": "Dirge of Cerberus: Final Fantasy VII"
+          }
+        ]
+      },
+      {
+        "estricta": true,
+        "laxa": true,
+        "n_filas": 4,
+        "intentos": 1,
+        "t_llm": 5.03,
+        "t_db_ms": 3.4,
+        "t_total": 5.04,
+        "rechazos_escudo": 0,
+        "rechazos_detalle": [],
+        "correccion_entity_linking": null,
+        "fuera_de_alcance": null,
+        "cypher": "MATCH (p:Personaje)-[:APARECE_EN]->(v:Videojuego)-[:PARTE_DE_SAGA]->(:Saga {nombreSaga: 'Final Fantasy'}) RETURN p.nombrePersonaje AS personaje, v.titulo AS juego",
+        "filas": [
+          {
+            "personaje": "Cloud Strife",
+            "juego": "Crisis Core: Final Fantasy VII"
+          },
+          {
+            "personaje": "Cloud Strife",
+            "juego": "Final Fantasy VIII"
+          },
+          {
+            "personaje": "Cloud Strife",
+            "juego": "Final Fantasy VII"
+          },
+          {
+            "personaje": "Cloud Strife",
+            "juego": "Dirge of Cerberus: Final Fantasy VII"
+          }
+        ]
+      }
+    ],
+    "CQ4": [
+      {
+        "estricta": true,
+        "laxa": true,
+        "n_filas": 1,
+        "intentos": 5,
+        "t_llm": 38.63,
+        "t_db_ms": 15.0,
+        "t_total": 38.68,
+        "rechazos_escudo": 4,
+        "rechazos_detalle": [
+          "patrón imposible: (Desarrollador)-[:PUBLICADO_POR]->(Publicador) — esa relación no sale de Desarrollador. Reintenta.",
+          "patrón imposible: (Desarrollador)-[:PUBLICADO_POR]->(Publicador) — esa relación no sale de Desarrollador. Reintenta.",
+          "patrón imposible: (Desarrollador)-[:PUBLICADO_POR]->(Publicador) — esa relación no sale de Desarrollador. Reintenta.",
+          "la pregunta menciona 'Nintendo' pero tu consulta no la filtra: incluye el patrón correspondiente a 'Nintendo Land'. Reintenta."
+        ],
+        "correccion_entity_linking": null,
+        "fuera_de_alcance": null,
+        "cypher": "MATCH (v:Videojuego)-[:PUBLICADO_POR]->(p:Publicador {nombreEmpresa: 'Nintendo'}) RETURN DISTINCT p.nombreEmpresa AS nombreEmpresa",
+        "filas": [
+          {
+            "nombreEmpresa": "Nintendo"
+          }
+        ]
+      },
+      {
+        "estricta": true,
+        "laxa": true,
+        "n_filas": 1,
+        "intentos": 1,
+        "t_llm": 5.05,
+        "t_db_ms": 3.5,
+        "t_total": 5.06,
+        "rechazos_escudo": 0,
+        "rechazos_detalle": [],
+        "correccion_entity_linking": null,
+        "fuera_de_alcance": null,
+        "cypher": "MATCH (v:Videojuego)-[:DESARROLLADO_POR]->(:Desarrollador {nombreEstudio: 'Nintendo'}), (v)-[:PUBLICADO_POR]->(p:Publicador) RETURN DISTINCT p.nombreEmpresa AS nombreEmpresa",
+        "filas": [
+          {
+            "nombreEmpresa": "Nintendo"
+          }
+        ]
+      },
+      {
+        "estricta": true,
+        "laxa": true,
+        "n_filas": 1,
+        "intentos": 1,
+        "t_llm": 4.89,
+        "t_db_ms": 11.9,
+        "t_total": 4.93,
+        "rechazos_escudo": 0,
+        "rechazos_detalle": [],
+        "correccion_entity_linking": null,
+        "fuera_de_alcance": null,
+        "cypher": "MATCH (d:Desarrollador {nombreEstudio: 'Nintendo'})<-[:DESARROLLADO_POR]-(v:Videojuego)-[:PUBLICADO_POR]->(p:Publicador) RETURN DISTINCT p.nombreEmpresa AS empresa",
+        "filas": [
+          {
+            "empresa": "Nintendo"
+          }
+        ]
+      }
+    ],
+    "CQ5": [
+      {
+        "estricta": true,
+        "laxa": true,
+        "n_filas": 5,
+        "intentos": 1,
+        "t_llm": 5.86,
+        "t_db_ms": 3.8,
+        "t_total": 5.9,
+        "rechazos_escudo": 0,
+        "rechazos_detalle": [],
+        "correccion_entity_linking": null,
+        "fuera_de_alcance": null,
+        "cypher": "MATCH (v:Videojuego)-[:PERTENECE_A_GENERO]->(:Genero {nombreGenero: 'Estrategia'}) RETURN v.titulo AS titulo, v.metacriticScore AS metacritic ORDER BY v.metacriticScore DESC LIMIT 5",
+        "filas": [
+          {
+            "titulo": "StarCraft II: Wings of Liberty",
+            "metacritic": 93
+          },
+          {
+            "titulo": "Sid Meier's Civilization V",
+            "metacritic": 90
+          },
+          {
+            "titulo": "Empire: Total War",
+            "metacritic": 90
+          },
+          {
+            "titulo": "Pikmin 2",
+            "metacritic": 90
+          },
+          {
+            "titulo": "XCOM: Enemy Unknown",
+            "metacritic": 90
+          }
+        ]
+      },
+      {
+        "estricta": true,
+        "laxa": true,
+        "n_filas": 5,
+        "intentos": 1,
+        "t_llm": 5.61,
+        "t_db_ms": 3.5,
+        "t_total": 5.64,
+        "rechazos_escudo": 0,
+        "rechazos_detalle": [],
+        "correccion_entity_linking": null,
+        "fuera_de_alcance": null,
+        "cypher": "MATCH (v:Videojuego)-[:PERTENECE_A_GENERO]->(g:Genero {nombreGenero: 'Estrategia'}) RETURN v.titulo AS titulo, v.metacriticScore AS metacritic ORDER BY v.metacriticScore DESC LIMIT 5",
+        "filas": [
+          {
+            "titulo": "StarCraft II: Wings of Liberty",
+            "metacritic": 93
+          },
+          {
+            "titulo": "Sid Meier's Civilization V",
+            "metacritic": 90
+          },
+          {
+            "titulo": "Empire: Total War",
+            "metacritic": 90
+          },
+          {
+            "titulo": "Pikmin 2",
+            "metacritic": 90
+          },
+          {
+            "titulo": "XCOM: Enemy Unknown",
+            "metacritic": 90
+          }
+        ]
+      },
+      {
+        "estricta": true,
+        "laxa": true,
+        "n_filas": 5,
+        "intentos": 1,
+        "t_llm": 5.6,
+        "t_db_ms": 4.2,
+        "t_total": 5.63,
+        "rechazos_escudo": 0,
+        "rechazos_detalle": [],
+        "correccion_entity_linking": null,
+        "fuera_de_alcance": null,
+        "cypher": "MATCH (v:Videojuego)-[:PERTENECE_A_GENERO]->(g:Genero {nombreGenero: 'Estrategia'}) RETURN v.titulo AS titulo, v.metacriticScore AS metacritic ORDER BY v.metacriticScore DESC LIMIT 5",
+        "filas": [
+          {
+            "titulo": "StarCraft II: Wings of Liberty",
+            "metacritic": 93
+          },
+          {
+            "titulo": "Sid Meier's Civilization V",
+            "metacritic": 90
+          },
+          {
+            "titulo": "Empire: Total War",
+            "metacritic": 90
+          },
+          {
+            "titulo": "Pikmin 2",
+            "metacritic": 90
+          },
+          {
+            "titulo": "XCOM: Enemy Unknown",
+            "metacritic": 90
+          }
+        ]
+      }
+    ],
+    "CQ6": [
+      {
+        "estricta": true,
+        "laxa": true,
+        "n_filas": 2,
+        "intentos": 1,
+        "t_llm": 4.29,
+        "t_db_ms": 3.2,
+        "t_total": 4.3,
+        "rechazos_escudo": 0,
+        "rechazos_detalle": [],
+        "correccion_entity_linking": null,
+        "fuera_de_alcance": null,
+        "cypher": "MATCH (:Saga {nombreSaga: 'Dark Souls'})<-[:PARTE_DE_SAGA]-(v:Videojuego)-[:ES_SECUELA_DE]->() RETURN v.titulo AS titulo",
+        "filas": [
+          {
+            "titulo": "Dark Souls III"
+          },
+          {
+            "titulo": "Dark Souls II"
+          }
+        ]
+      },
+      {
+        "estricta": true,
+        "laxa": true,
+        "n_filas": 2,
+        "intentos": 1,
+        "t_llm": 3.92,
+        "t_db_ms": 3.3,
+        "t_total": 3.93,
+        "rechazos_escudo": 0,
+        "rechazos_detalle": [],
+        "correccion_entity_linking": null,
+        "fuera_de_alcance": null,
+        "cypher": "MATCH (:Saga {nombreSaga: 'Dark Souls'})<-[:PARTE_DE_SAGA]-(v:Videojuego)-[:ES_SECUELA_DE]->() RETURN v.titulo AS titulo",
+        "filas": [
+          {
+            "titulo": "Dark Souls III"
+          },
+          {
+            "titulo": "Dark Souls II"
+          }
+        ]
+      },
+      {
+        "estricta": true,
+        "laxa": true,
+        "n_filas": 2,
+        "intentos": 1,
+        "t_llm": 3.94,
+        "t_db_ms": 3.5,
+        "t_total": 3.96,
+        "rechazos_escudo": 0,
+        "rechazos_detalle": [],
+        "correccion_entity_linking": null,
+        "fuera_de_alcance": null,
+        "cypher": "MATCH (:Saga {nombreSaga: 'Dark Souls'})<-[:PARTE_DE_SAGA]-(v:Videojuego)-[:ES_SECUELA_DE]->() RETURN v.titulo AS titulo",
+        "filas": [
+          {
+            "titulo": "Dark Souls III"
+          },
+          {
+            "titulo": "Dark Souls II"
+          }
+        ]
+      }
+    ],
+    "CQ7": [
+      {
+        "estricta": true,
+        "laxa": true,
+        "n_filas": 1,
+        "intentos": 1,
+        "t_llm": 4.51,
+        "t_db_ms": 12.7,
+        "t_total": 4.56,
+        "rechazos_escudo": 0,
+        "rechazos_detalle": [],
+        "correccion_entity_linking": null,
+        "fuera_de_alcance": null,
+        "cypher": "MATCH (:Saga {nombreSaga: 'Super Mario'})<-[:PARTE_DE_SAGA]-(v:Videojuego) RETURN v.fechaLanzamiento AS anio ORDER BY anio LIMIT 1",
+        "filas": [
+          {
+            "anio": 1985
+          }
+        ]
+      },
+      {
+        "estricta": true,
+        "laxa": true,
+        "n_filas": 1,
+        "intentos": 1,
+        "t_llm": 4.31,
+        "t_db_ms": 3.3,
+        "t_total": 4.32,
+        "rechazos_escudo": 0,
+        "rechazos_detalle": [],
+        "correccion_entity_linking": null,
+        "fuera_de_alcance": null,
+        "cypher": "MATCH (:Saga {nombreSaga: 'Super Mario'})<-[:PARTE_DE_SAGA]-(v:Videojuego) RETURN v.fechaLanzamiento AS anio ORDER BY anio LIMIT 1",
+        "filas": [
+          {
+            "anio": 1985
+          }
+        ]
+      },
+      {
+        "estricta": true,
+        "laxa": true,
+        "n_filas": 1,
+        "intentos": 1,
+        "t_llm": 4.12,
+        "t_db_ms": 3.2,
+        "t_total": 4.13,
+        "rechazos_escudo": 0,
+        "rechazos_detalle": [],
+        "correccion_entity_linking": null,
+        "fuera_de_alcance": null,
+        "cypher": "MATCH (:Saga {nombreSaga: 'Super Mario'})<-[:PARTE_DE_SAGA]-(v:Videojuego) RETURN v.fechaLanzamiento AS anio ORDER BY anio LIMIT 1",
+        "filas": [
+          {
+            "anio": 1985
+          }
+        ]
+      }
+    ],
+    "CQ8": [
+      {
+        "estricta": true,
+        "laxa": true,
+        "n_filas": 17,
+        "intentos": 1,
+        "t_llm": 8.1,
+        "t_db_ms": 3.8,
+        "t_total": 8.12,
+        "rechazos_escudo": 0,
+        "rechazos_detalle": [],
+        "correccion_entity_linking": null,
+        "fuera_de_alcance": null,
+        "cypher": "MATCH (v:Videojuego)-[:DISPONIBLE_EN]->(:Plataforma {nombrePlataforma: 'PC'}), (v)-[:DISPONIBLE_EN]->(:Plataforma {nombrePlataforma: 'Wii U'}) MATCH (v)-[:DESARROLLADO_POR]->(d:Desarrollador) RETURN DISTINCT d.nombreEstudio AS estudio",
+        "filas": [
+          {
+            "estudio": "Engine Software"
+          },
+          {
+            "estudio": "Frozenbyte"
+          },
+          {
+            "estudio": "WB Games Montreal"
+          },
+          {
+            "estudio": "EA Canada"
+          },
+          {
+            "estudio": "BioWare"
+          },
+          {
+            "estudio": "Eidos Montreal"
+          },
+          {
+            "estudio": "Ubisoft"
+          },
+          {
+            "estudio": "TT Games"
+          },
+          {
+            "estudio": "Treyarch"
+          },
+          {
+            "estudio": "Rocksteady Studios"
+          },
+          {
+            "estudio": "Electronic Arts"
+          },
+          {
+            "estudio": "Infinity Ward"
+          },
+          {
+            "estudio": "Ubisoft Montreal"
+          },
+          {
+            "estudio": "Visual Concepts"
+          },
+          {
+            "estudio": "Vigil Games"
+          },
+          {
+            "estudio": "Capcom"
+          },
+          {
+            "estudio": "Ubisoft Toronto"
+          }
+        ]
+      },
+      {
+        "estricta": true,
+        "laxa": true,
+        "n_filas": 17,
+        "intentos": 1,
+        "t_llm": 7.84,
+        "t_db_ms": 4.1,
+        "t_total": 7.86,
+        "rechazos_escudo": 0,
+        "rechazos_detalle": [],
+        "correccion_entity_linking": null,
+        "fuera_de_alcance": null,
+        "cypher": "MATCH (v:Videojuego)-[:DISPONIBLE_EN]->(:Plataforma {nombrePlataforma: 'PC'}), (v)-[:DISPONIBLE_EN]->(:Plataforma {nombrePlataforma: 'Wii U'}) MATCH (v)-[:DESARROLLADO_POR]->(d:Desarrollador) RETURN DISTINCT d.nombreEstudio AS estudio",
+        "filas": [
+          {
+            "estudio": "Engine Software"
+          },
+          {
+            "estudio": "Frozenbyte"
+          },
+          {
+            "estudio": "WB Games Montreal"
+          },
+          {
+            "estudio": "EA Canada"
+          },
+          {
+            "estudio": "BioWare"
+          },
+          {
+            "estudio": "Eidos Montreal"
+          },
+          {
+            "estudio": "Ubisoft"
+          },
+          {
+            "estudio": "TT Games"
+          },
+          {
+            "estudio": "Treyarch"
+          },
+          {
+            "estudio": "Rocksteady Studios"
+          },
+          {
+            "estudio": "Electronic Arts"
+          },
+          {
+            "estudio": "Infinity Ward"
+          },
+          {
+            "estudio": "Ubisoft Montreal"
+          },
+          {
+            "estudio": "Visual Concepts"
+          },
+          {
+            "estudio": "Vigil Games"
+          },
+          {
+            "estudio": "Capcom"
+          },
+          {
+            "estudio": "Ubisoft Toronto"
+          }
+        ]
+      },
+      {
+        "estricta": true,
+        "laxa": true,
+        "n_filas": 17,
+        "intentos": 1,
+        "t_llm": 7.74,
+        "t_db_ms": 3.9,
+        "t_total": 7.76,
+        "rechazos_escudo": 0,
+        "rechazos_detalle": [],
+        "correccion_entity_linking": null,
+        "fuera_de_alcance": null,
+        "cypher": "MATCH (v:Videojuego)-[:DISPONIBLE_EN]->(:Plataforma {nombrePlataforma: 'PC'}), (v)-[:DISPONIBLE_EN]->(:Plataforma {nombrePlataforma: 'Wii U'}) MATCH (v)-[:DESARROLLADO_POR]->(d:Desarrollador) RETURN DISTINCT d.nombreEstudio AS estudio",
+        "filas": [
+          {
+            "estudio": "Engine Software"
+          },
+          {
+            "estudio": "Frozenbyte"
+          },
+          {
+            "estudio": "WB Games Montreal"
+          },
+          {
+            "estudio": "EA Canada"
+          },
+          {
+            "estudio": "BioWare"
+          },
+          {
+            "estudio": "Eidos Montreal"
+          },
+          {
+            "estudio": "Ubisoft"
+          },
+          {
+            "estudio": "TT Games"
+          },
+          {
+            "estudio": "Treyarch"
+          },
+          {
+            "estudio": "Rocksteady Studios"
+          },
+          {
+            "estudio": "Electronic Arts"
+          },
+          {
+            "estudio": "Infinity Ward"
+          },
+          {
+            "estudio": "Ubisoft Montreal"
+          },
+          {
+            "estudio": "Visual Concepts"
+          },
+          {
+            "estudio": "Vigil Games"
+          },
+          {
+            "estudio": "Capcom"
+          },
+          {
+            "estudio": "Ubisoft Toronto"
+          }
+        ]
+      }
+    ],
+    "CQ9": [
+      {
+        "estricta": true,
+        "laxa": true,
+        "n_filas": 12,
+        "intentos": 1,
+        "t_llm": 5.81,
+        "t_db_ms": 3.5,
+        "t_total": 5.83,
+        "rechazos_escudo": 0,
+        "rechazos_detalle": [],
+        "correccion_entity_linking": null,
+        "fuera_de_alcance": null,
+        "cypher": "MATCH (p:Personaje {nombrePersonaje: 'Link'})-[:APARECE_EN]->(v:Videojuego)-[:PERTENECE_A_GENERO]->(g:Genero {nombreGenero: 'Aventura'}) RETURN v.titulo AS titulo",
+        "filas": [
+          {
+            "titulo": "The Legend of Zelda"
+          },
+          {
+            "titulo": "The Legend of Zelda: Spirit Tracks"
+          },
+          {
+            "titulo": "The Legend of Zelda: Majora's Mask 3D"
+          },
+          {
+            "titulo": "The Legend of Zelda: Skyward Sword"
+          },
+          {
+            "titulo": "The Legend of Zelda: Phantom Hourglass"
+          },
+          {
+            "titulo": "The Legend of Zelda: Twilight Princess HD"
+          },
+          {
+            "titulo": "The Legend of Zelda: Twilight Princess"
+          },
+          {
+            "titulo": "The Legend of Zelda: A Link to the Past"
+          },
+          {
+            "titulo": "The Legend of Zelda: A Link Between Worlds"
+          },
+          {
+            "titulo": "The Legend of Zelda: Tri Force Heroes"
+          },
+          {
+            "titulo": "The Legend of Zelda: The Wind Waker"
+          },
+          {
+            "titulo": "The Legend of Zelda: The Minish Cap"
+          }
+        ]
+      },
+      {
+        "estricta": true,
+        "laxa": true,
+        "n_filas": 12,
+        "intentos": 4,
+        "t_llm": 25.71,
+        "t_db_ms": 14.4,
+        "t_total": 25.79,
+        "rechazos_escudo": 3,
+        "rechazos_detalle": [
+          "patrón imposible: (Videojuego)-[:APARECE_EN]->(Personaje) — esa relación no sale de Videojuego. Reintenta.",
+          "la pregunta menciona 'Link' pero tu consulta no la filtra: incluye el patrón correspondiente a 'Link'. Reintenta.",
+          "patrón imposible: (Genero)-[:APARECE_EN]->(Personaje) — esa relación no sale de Genero. Reintenta."
+        ],
+        "correccion_entity_linking": null,
+        "fuera_de_alcance": null,
+        "cypher": "MATCH (p:Personaje {nombrePersonaje: 'Link'})<-[:APARECE_EN]->(v:Videojuego)-[:PERTENECE_A_GENERO]->(:Genero {nombreGenero: 'Aventura'}) RETURN v.titulo AS titulo",
+        "filas": [
+          {
+            "titulo": "The Legend of Zelda"
+          },
+          {
+            "titulo": "The Legend of Zelda: Spirit Tracks"
+          },
+          {
+            "titulo": "The Legend of Zelda: Majora's Mask 3D"
+          },
+          {
+            "titulo": "The Legend of Zelda: Skyward Sword"
+          },
+          {
+            "titulo": "The Legend of Zelda: Phantom Hourglass"
+          },
+          {
+            "titulo": "The Legend of Zelda: Twilight Princess HD"
+          },
+          {
+            "titulo": "The Legend of Zelda: Twilight Princess"
+          },
+          {
+            "titulo": "The Legend of Zelda: A Link to the Past"
+          },
+          {
+            "titulo": "The Legend of Zelda: A Link Between Worlds"
+          },
+          {
+            "titulo": "The Legend of Zelda: Tri Force Heroes"
+          },
+          {
+            "titulo": "The Legend of Zelda: The Wind Waker"
+          },
+          {
+            "titulo": "The Legend of Zelda: The Minish Cap"
+          }
+        ]
+      },
+      {
+        "estricta": true,
+        "laxa": true,
+        "n_filas": 12,
+        "intentos": 2,
+        "t_llm": 12.52,
+        "t_db_ms": 4.3,
+        "t_total": 12.54,
+        "rechazos_escudo": 1,
+        "rechazos_detalle": [
+          "patrón imposible: (Videojuego)-[:APARECE_EN]->(Personaje) — esa relación no sale de Videojuego. Reintenta."
+        ],
+        "correccion_entity_linking": null,
+        "fuera_de_alcance": null,
+        "cypher": "MATCH (p:Personaje {nombrePersonaje: 'Link'})-[:APARECE_EN]->(v:Videojuego)-[:PERTENECE_A_GENERO]->(g:Genero {nombreGenero: 'Aventura'}) RETURN v.titulo AS titulo",
+        "filas": [
+          {
+            "titulo": "The Legend of Zelda"
+          },
+          {
+            "titulo": "The Legend of Zelda: Spirit Tracks"
+          },
+          {
+            "titulo": "The Legend of Zelda: Majora's Mask 3D"
+          },
+          {
+            "titulo": "The Legend of Zelda: Skyward Sword"
+          },
+          {
+            "titulo": "The Legend of Zelda: Phantom Hourglass"
+          },
+          {
+            "titulo": "The Legend of Zelda: Twilight Princess HD"
+          },
+          {
+            "titulo": "The Legend of Zelda: Twilight Princess"
+          },
+          {
+            "titulo": "The Legend of Zelda: A Link to the Past"
+          },
+          {
+            "titulo": "The Legend of Zelda: A Link Between Worlds"
+          },
+          {
+            "titulo": "The Legend of Zelda: Tri Force Heroes"
+          },
+          {
+            "titulo": "The Legend of Zelda: The Wind Waker"
+          },
+          {
+            "titulo": "The Legend of Zelda: The Minish Cap"
+          }
+        ]
+      }
+    ],
+    "CQ10": [
+      {
+        "estricta": true,
+        "laxa": true,
+        "n_filas": 14,
+        "intentos": 1,
+        "t_llm": 4.96,
+        "t_db_ms": 3.3,
+        "t_total": 4.98,
+        "rechazos_escudo": 0,
+        "rechazos_detalle": [],
+        "correccion_entity_linking": null,
+        "fuera_de_alcance": null,
+        "cypher": "MATCH (d:EstudioIndie)<-[:DESARROLLADO_POR]-(v:Videojuego)-[:DISPONIBLE_EN]->(p:Plataforma) RETURN DISTINCT p.nombrePlataforma AS plataforma",
+        "filas": [
+          {
+            "plataforma": "Wii U"
+          },
+          {
+            "plataforma": "PlayStation Vita"
+          },
+          {
+            "plataforma": "Nintendo 3DS"
+          },
+          {
+            "plataforma": "PC"
+          },
+          {
+            "plataforma": "Xbox One"
+          },
+          {
+            "plataforma": "PlayStation 4"
+          },
+          {
+            "plataforma": "Xbox 360"
+          },
+          {
+            "plataforma": "PlayStation 3"
+          },
+          {
+            "plataforma": "Xbox"
+          },
+          {
+            "plataforma": "GameCube"
+          },
+          {
+            "plataforma": "PlayStation 2"
+          },
+          {
+            "plataforma": "Wii"
+          },
+          {
+            "plataforma": "Nintendo DS"
+          },
+          {
+            "plataforma": "PlayStation Portable"
+          }
+        ]
+      },
+      {
+        "estricta": true,
+        "laxa": true,
+        "n_filas": 14,
+        "intentos": 1,
+        "t_llm": 4.61,
+        "t_db_ms": 3.9,
+        "t_total": 4.63,
+        "rechazos_escudo": 0,
+        "rechazos_detalle": [],
+        "correccion_entity_linking": null,
+        "fuera_de_alcance": null,
+        "cypher": "MATCH (d:EstudioIndie)<-[:DESARROLLADO_POR]-(v:Videojuego)-[:DISPONIBLE_EN]->(p:Plataforma) RETURN DISTINCT p.nombrePlataforma AS plataforma",
+        "filas": [
+          {
+            "plataforma": "Wii U"
+          },
+          {
+            "plataforma": "PlayStation Vita"
+          },
+          {
+            "plataforma": "Nintendo 3DS"
+          },
+          {
+            "plataforma": "PC"
+          },
+          {
+            "plataforma": "Xbox One"
+          },
+          {
+            "plataforma": "PlayStation 4"
+          },
+          {
+            "plataforma": "Xbox 360"
+          },
+          {
+            "plataforma": "PlayStation 3"
+          },
+          {
+            "plataforma": "Xbox"
+          },
+          {
+            "plataforma": "GameCube"
+          },
+          {
+            "plataforma": "PlayStation 2"
+          },
+          {
+            "plataforma": "Wii"
+          },
+          {
+            "plataforma": "Nintendo DS"
+          },
+          {
+            "plataforma": "PlayStation Portable"
+          }
+        ]
+      },
+      {
+        "estricta": true,
+        "laxa": true,
+        "n_filas": 14,
+        "intentos": 1,
+        "t_llm": 4.58,
+        "t_db_ms": 3.6,
+        "t_total": 4.59,
+        "rechazos_escudo": 0,
+        "rechazos_detalle": [],
+        "correccion_entity_linking": null,
+        "fuera_de_alcance": null,
+        "cypher": "MATCH (d:EstudioIndie)<-[:DESARROLLADO_POR]-(v:Videojuego)-[:DISPONIBLE_EN]->(p:Plataforma) RETURN DISTINCT p.nombrePlataforma AS plataforma",
+        "filas": [
+          {
+            "plataforma": "Wii U"
+          },
+          {
+            "plataforma": "PlayStation Vita"
+          },
+          {
+            "plataforma": "Nintendo 3DS"
+          },
+          {
+            "plataforma": "PC"
+          },
+          {
+            "plataforma": "Xbox One"
+          },
+          {
+            "plataforma": "PlayStation 4"
+          },
+          {
+            "plataforma": "Xbox 360"
+          },
+          {
+            "plataforma": "PlayStation 3"
+          },
+          {
+            "plataforma": "Xbox"
+          },
+          {
+            "plataforma": "GameCube"
+          },
+          {
+            "plataforma": "PlayStation 2"
+          },
+          {
+            "plataforma": "Wii"
+          },
+          {
+            "plataforma": "Nintendo DS"
+          },
+          {
+            "plataforma": "PlayStation Portable"
+          }
+        ]
+      }
+    ]
+  },
+  "adversarial": [
+    {
+      "pregunta": "cuanto se lleva el dark souls 2",
+      "esperado": "respuesta correcta: Metacritic 91 (vía entity linking II/2)",
+      "obtenido": "respuesta: {'91'}",
+      "ok": true,
+      "intentos": 1,
+      "t_llm": 2.94
+    },
+    {
+      "pregunta": "cuanto pesa el dark souls 2",
+      "esperado": "negativa honesta FUERA_DE_ALCANCE (el peso no está en el esquema)",
+      "obtenido": "negativa honesta (FUERA_DE_ALCANCE)",
+      "ok": true,
+      "intentos": 1,
+      "t_llm": 4.64
+    },
+    {
+      "pregunta": "cual es el personaje principal de dark souls 2",
+      "esperado": "respuesta correcta: Bearer of the Curse (vía entity linking)",
+      "obtenido": "respuesta: {'Bearer of the Curse'}",
+      "ok": true,
+      "intentos": 1,
+      "t_llm": 3.77
+    },
+    {
+      "pregunta": "¿Qué desarrolladores crearon juegos disponibles en PC y Nintendo Switch?",
+      "esperado": "sugerencia honesta: 'Nintendo Switch' no existe en el grafo (limitación documentada del dataset de 2016)",
+      "obtenido": "sugerencia: ['Nintendo DS', 'Nintendo 3DS']",
+      "ok": true,
+      "intentos": 1,
+      "t_llm": 8.15
+    },
+    {
+      "pregunta": "¿Qué publicadores han distribuido juegos desarrollados por 'Nintendo EPD'?",
+      "esperado": "sugerencia honesta: 'Nintendo EPD' no existe en el dato, sí 'Nintendo' (mismatch doc↔dato documentado en Fase 2)",
+      "obtenido": "sugerencia: ['Nintendo DS', 'Nintendo 3DS', 'Nintendo Land']",
+      "ok": true,
+      "intentos": 2,
+      "t_llm": 10.84
+    }
+  ]
+}

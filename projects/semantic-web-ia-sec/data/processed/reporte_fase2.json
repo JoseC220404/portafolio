@@ -1,0 +1,128 @@
+{
+  "filas_brutas": 16719,
+  "juegos_unicos": 11562,
+  "juegos_completos": 4980,
+  "juegos_seleccionados": 1500,
+  "generos": 12,
+  "plataformas": 24,
+  "desarrolladores": 430,
+  "publicadores": 78,
+  "sagas": 20,
+  "personajes": 17,
+  "apariciones": 139,
+  "secuelas": 142,
+  "desarrolladores_sin_pais": 410,
+  "cobertura_CQs": {
+    "CQ1_RPG_FromSoftware_post2015": {
+      "esperado": [
+        "Dark Souls III"
+      ],
+      "obtenido": [
+        "Dark Souls III"
+      ]
+    },
+    "CQ2_plataformas_Witcher3": {
+      "obtenido": [
+        "PC|PlayStation 4|Xbox One"
+      ]
+    },
+    "CQ3_saga_FinalFantasy": {
+      "juegos_saga": 21,
+      "personajes_aparecen": 4
+    },
+    "CQ4_publicadores_Nintendo": {
+      "nota": "la CQ dice 'Nintendo EPD'; el dataset registra 'Nintendo'",
+      "juegos_desarrollados_por_Nintendo": 60
+    },
+    "CQ5_top5_Estrategia": {
+      "obtenido": [
+        [
+          "StarCraft II: Wings of Liberty",
+          93
+        ],
+        [
+          "XCOM: Enemy Unknown",
+          90
+        ],
+        [
+          "Sid Meier's Civilization V",
+          90
+        ],
+        [
+          "Pikmin 2",
+          90
+        ],
+        [
+          "Empire: Total War",
+          90
+        ]
+      ]
+    },
+    "CQ6_secuelas_DarkSouls": {
+      "obtenido": [
+        [
+          "Dark Souls II",
+          "Dark Souls"
+        ],
+        [
+          "Dark Souls III",
+          "Dark Souls II"
+        ]
+      ]
+    },
+    "CQ7_primer_SuperMario": {
+      "obtenido": 1985
+    },
+    "CQ8_dev_PC_y_consola_Nintendo": {
+      "nota": "la CQ pide 'Nintendo Switch' (no existe: dataset corta en dic-2016, la Switch salió en marzo 2017); se verifica con Wii U"
+    },
+    "CQ9_Aventura_con_Link": {
+      "obtenido": [
+        "The Legend of Zelda: Twilight Princess",
+        "The Legend of Zelda: A Link to the Past",
+        "The Legend of Zelda: The Wind Waker",
+        "The Legend of Zelda: Phantom Hourglass",
+        "The Legend of Zelda: Skyward Sword",
+        "The Legend of Zelda: Spirit Tracks",
+        "The Legend of Zelda: A Link Between Worlds",
+        "The Legend of Zelda: Majora's Mask 3D",
+        "The Legend of Zelda: The Minish Cap",
+        "The Legend of Zelda: Tri Force Heroes",
+        "The Legend of Zelda: Twilight Princess HD",
+        "The Legend of Zelda"
+      ]
+    },
+    "CQ10_plataformas_indie": {
+      "estudios_indie": [
+        "Engine Software",
+        "Frozenbyte",
+        "Number None Inc.",
+        "Team 17",
+        "ThatGameCompany"
+      ],
+      "juegos_indie": 17,
+      "plataformas_soportadas": [
+        "GameCube",
+        "Nintendo 3DS",
+        "Nintendo DS",
+        "PC",
+        "PlayStation 2",
+        "PlayStation 3",
+        "PlayStation 4",
+        "PlayStation Portable",
+        "PlayStation Vita",
+        "Wii",
+        "Wii U",
+        "Xbox",
+        "Xbox 360",
+        "Xbox One"
+      ]
+    }
+  },
+  "limitaciones_documentadas": [
+    "CQ4: 'Nintendo EPD' no existe como tal en el dataset de 2016; se registra 'Nintendo'. Se recomienda alias OWL (sameAs) o reformular.",
+    "CQ8: 'Nintendo Switch' ausente (dataset hasta dic-2016). Reformular a 'PC y Wii U' o enriquecer luego con la API de RAWG.",
+    "paisOrigen/anioFundacion/sedeCentral solo para estudios top (curado).",
+    "Personajes y sagas: derivación por patrones + enriquecimiento curado para cubrir las CQs; vgchartz no trae esa información."
+  ]
+}

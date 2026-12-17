@@ -13,16 +13,21 @@ PLANNER_BACKEND := $(PLANNER)/backend
 PLANNER_FRONTEND := $(PLANNER)/frontend
 PLANNER_VENV ?= $(CURDIR)/$(PLANNER_BACKEND)/.venv
 PLANNER_PYTHON := $(PLANNER_VENV)/bin/python
+SEMWEB := projects/semantic-web-ia-sec
+SEMWEB_VENV ?= $(CURDIR)/$(SEMWEB)/.venv
+SEMWEB_PYTHON := $(SEMWEB_VENV)/bin/python
 
 .PHONY: help install test train evaluate run-api run-frontend test-auditor run-auditor \
 	log-install log-data log-train log-test log-lint log-api log-frontend log-build \
-	planner-install planner-test planner-build planner-up planner-down ci
+	planner-install planner-test planner-build planner-up planner-down \
+	semweb-install semweb-test semweb-api ci
 
 help:
 	@echo "Phishing Detector: install test train evaluate run-api run-frontend"
 	@echo "Password Auditor:  test-auditor run-auditor (requiere Node >= 20)"
 	@echo "Log Anomaly:       log-install log-data log-train log-test log-lint log-api log-frontend log-build (Node 22.12+)"
 	@echo "AI Dynamic Planner: planner-install planner-test planner-build planner-up planner-down"
+	@echo "Semantic Web IA+Sec: semweb-install semweb-test semweb-api"
 
 install:
 	python3 -m venv $(VENV)
@@ -90,4 +95,14 @@ planner-up:
 planner-down:
 	cd $(PLANNER) && docker compose down
 
-ci: test evaluate test-auditor log-test log-lint log-build planner-test planner-build
+semweb-install:
+	python3 -m venv $(SEMWEB_VENV)
+	$(SEMWEB_PYTHON) -m pip install -r $(SEMWEB)/requirements-dev.txt
+
+semweb-test:
+	cd $(SEMWEB) && $(SEMWEB_PYTHON) -m unittest discover -s tests -p 'test_*.py'
+
+semweb-api:
+	cd $(SEMWEB) && $(SEMWEB_PYTHON) -m uvicorn api.server:app --host 127.0.0.1 --port 8000
+
+ci: test evaluate test-auditor log-test log-lint log-build planner-test planner-build semweb-test
