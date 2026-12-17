@@ -38,7 +38,6 @@ Fork con acuerdo del equipo de `Aletziz/semantic-web-videojuegos` (Web Semántic
       Mermaid, métricas reales de `reporte_fase8.json`, límites, futuras líneas)
       + `docs/THREAT_MODEL.md` (48 líneas) + `.gitignore` endurecido
       (`.env.*`, `.env.example` permitido, `.venv/`, `__pycache__/`, caches, logs)
-      · README del equipo preservado en `docs/README_EQUIPO.md`
 
 ## Pasos manuales (yo, fuera del repo)
 1. Capturas de `/docs`, `/health`, `/ask` (válida y bloqueada) y Streamlit.

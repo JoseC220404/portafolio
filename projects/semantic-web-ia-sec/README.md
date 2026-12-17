@@ -7,8 +7,7 @@ propia; UI Streamlit heredada intacta.
 
 ## Origen y Aporte Propio
 
-Origen: fork con acuerdo del equipo de [Aletziz/semantic-web-videojuegos](https://github.com/Aletziz/semantic-web-videojuegos). Este proyecto es **autónomo** (código, ontología, datos procesados y tests viven aquí); el repo original solo se cita como atribución. Fork propio: [JoseC220404/semantic-web-videojuegos](https://github.com/JoseC220404/semantic-web-videojuegos). La memoria
-del equipo original se conserva en `docs/README_EQUIPO.md`.
+Este repositorio es **autónomo**: contiene código, ontología OWL, ETL, datos, evaluación, tests y documentación. Nació como fork, con acuerdo del equipo, de [Aletziz/semantic-web-videojuegos](https://github.com/Aletziz/semantic-web-videojuegos), que se cita solo como atribución de la base compartida (ontología, ETL, escudo anti-alucinaciones de 4 capas y UI Streamlit). Todo lo que sigue es la documentación de **este** proyecto.
 
 | Base compartida (equipo) | Transformación / aporte propio |
 |---|---|
