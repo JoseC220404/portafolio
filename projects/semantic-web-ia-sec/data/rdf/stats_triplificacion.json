@@ -1,0 +1,15 @@
+{
+  "triples_totales": 19808,
+  "individuos_por_clase": {
+    "Videojuego": 1500,
+    "Genero": 12,
+    "Desarrollador": 430,
+    "Publicador": 78,
+    "Plataforma": 24,
+    "Personaje": 17,
+    "Saga": 20
+  },
+  "colisiones_slug_resueltas": {},
+  "iris_que_empiezan_con_digito": 20,
+  "archivo": "data/rdf/videojuegos_datos.ttl"
+}

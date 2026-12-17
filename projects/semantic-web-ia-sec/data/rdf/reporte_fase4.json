@@ -1,0 +1,198 @@
+{
+  "triples_combinados": 20000,
+  "sanity_fusion": {
+    "un_solo_NamcoBandai": true,
+    "Solaire_en_DarkSouls": true
+  },
+  "cq_pasadas": 10,
+  "cq_total": 10,
+  "resultados": {
+    "CQ1": {
+      "ok": true,
+      "n_resultados": 1,
+      "detalle": "esperado=[('Dark Souls III',)] obtenido=[('Dark Souls III',)]",
+      "muestra": [
+        [
+          "Dark Souls III"
+        ]
+      ]
+    },
+    "CQ2": {
+      "ok": true,
+      "n_resultados": 3,
+      "detalle": "esperado=[('PC',), ('PlayStation 4',), ('Xbox One',)] obtenido=[('PC',), ('PlayStation 4',), ('Xbox One',)]",
+      "muestra": [
+        [
+          "PC"
+        ],
+        [
+          "PlayStation 4"
+        ],
+        [
+          "Xbox One"
+        ]
+      ]
+    },
+    "CQ3": {
+      "ok": true,
+      "n_resultados": 4,
+      "detalle": "Cloud Strife aparece en 4 juegos (esperado 4)",
+      "muestra": [
+        [
+          "Cloud Strife",
+          "Crisis Core: Final Fantasy VII"
+        ],
+        [
+          "Cloud Strife",
+          "Dirge of Cerberus: Final Fantasy VII"
+        ],
+        [
+          "Cloud Strife",
+          "Final Fantasy VII"
+        ],
+        [
+          "Cloud Strife",
+          "Final Fantasy VIII"
+        ]
+      ]
+    },
+    "CQ4": {
+      "ok": true,
+      "n_resultados": 1,
+      "detalle": "1 resultados ≥ 1",
+      "muestra": [
+        [
+          "Nintendo"
+        ]
+      ]
+    },
+    "CQ5": {
+      "ok": true,
+      "n_resultados": 5,
+      "detalle": "primero=('StarCraft II: Wings of Liberty', '93')",
+      "muestra": [
+        [
+          "StarCraft II: Wings of Liberty",
+          "93"
+        ],
+        [
+          "Empire: Total War",
+          "90"
+        ],
+        [
+          "Pikmin 2",
+          "90"
+        ],
+        [
+          "Sid Meier's Civilization V",
+          "90"
+        ],
+        [
+          "XCOM: Enemy Unknown",
+          "90"
+        ]
+      ]
+    },
+    "CQ6": {
+      "ok": true,
+      "n_resultados": 2,
+      "detalle": "esperado=[('Dark Souls II', 'Dark Souls'), ('Dark Souls III', 'Dark Souls II')] obtenido=[('Dark Souls II', 'Dark Souls'), ('Dark Souls III', 'Dark Souls II')]",
+      "muestra": [
+        [
+          "Dark Souls II",
+          "Dark Souls"
+        ],
+        [
+          "Dark Souls III",
+          "Dark Souls II"
+        ]
+      ]
+    },
+    "CQ7": {
+      "ok": true,
+      "n_resultados": 1,
+      "detalle": "esperado=[('1985',)] obtenido=[('1985',)]",
+      "muestra": [
+        [
+          "1985"
+        ]
+      ]
+    },
+    "CQ8": {
+      "ok": true,
+      "n_resultados": 17,
+      "detalle": "17 resultados ≥ 1",
+      "muestra": [
+        [
+          "BioWare"
+        ],
+        [
+          "Capcom"
+        ],
+        [
+          "EA Canada"
+        ],
+        [
+          "Eidos Montreal"
+        ],
+        [
+          "Electronic Arts"
+        ],
+        [
+          "Engine Software"
+        ]
+      ]
+    },
+    "CQ9": {
+      "ok": true,
+      "n_resultados": 12,
+      "detalle": "12 resultados ≥ 10; todos contienen 'Legend of Zelda': True (12 juegos)",
+      "muestra": [
+        [
+          "The Legend of Zelda"
+        ],
+        [
+          "The Legend of Zelda: A Link Between Worlds"
+        ],
+        [
+          "The Legend of Zelda: A Link to the Past"
+        ],
+        [
+          "The Legend of Zelda: Majora's Mask 3D"
+        ],
+        [
+          "The Legend of Zelda: Phantom Hourglass"
+        ],
+        [
+          "The Legend of Zelda: Skyward Sword"
+        ]
+      ]
+    },
+    "CQ10": {
+      "ok": true,
+      "n_resultados": 14,
+      "detalle": "esperado=[('GameCube',), ('Nintendo 3DS',), ('Nintendo DS',), ('PC',), ('PlayStation 2',), ('PlayStation 3',), ('PlayStation 4',), ('PlayStation Portable',), ('PlayStation Vita',), ('Wii',), ('Wii U',), ('Xbox',), ('Xbox 360',), ('Xbox One',)] obtenido=[('GameCube',), ('Nintendo 3DS',), ('Nintendo DS',), ('PC',), ('PlayStation 2',), ('PlayStation 3',), ('PlayStation 4',), ('PlayStation Portable',), ('PlayStation Vita',), ('Wii',), ('Wii U',), ('Xbox',), ('Xbox 360',), ('Xbox One',)]",
+      "muestra": [
+        [
+          "GameCube"
+        ],
+        [
+          "Nintendo 3DS"
+        ],
+        [
+          "Nintendo DS"
+        ],
+        [
+          "PC"
+        ],
+        [
+          "PlayStation 2"
+        ],
+        [
+          "PlayStation 3"
+        ]
+      ]
+    }
+  },
+  "hermit_grafo_completo": "CONSISTENTE"
+}

@@ -19,6 +19,7 @@ _site/
 *.log
 *.zip
 !projects/phishing-detector/backend/ml/stress_urls.csv
+!projects/semantic-web-ia-sec/data/raw/*.csv
 
 # Secretos
 .env

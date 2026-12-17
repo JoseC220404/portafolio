@@ -7,7 +7,7 @@ propia; UI Streamlit heredada intacta.
 
 ## Origen y Aporte Propio
 
-Fork propio: [JoseC220404/semantic-web-videojuegos](https://github.com/JoseC220404/semantic-web-videojuegos) (upstream: [Aletziz/semantic-web-videojuegos](https://github.com/Aletziz/semantic-web-videojuegos), fork con acuerdo del equipo). La memoria
+Origen: fork con acuerdo del equipo de [Aletziz/semantic-web-videojuegos](https://github.com/Aletziz/semantic-web-videojuegos). Este proyecto es **autónomo** (código, ontología, datos procesados y tests viven aquí); el repo original solo se cita como atribución. Fork propio: [JoseC220404/semantic-web-videojuegos](https://github.com/JoseC220404/semantic-web-videojuegos). La memoria
 del equipo original se conserva en `docs/README_EQUIPO.md`.
 
 | Base compartida (equipo) | Transformación / aporte propio |

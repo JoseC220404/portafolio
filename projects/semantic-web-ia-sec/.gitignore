@@ -32,6 +32,3 @@ logs/
 .coverage
 htmlcov/
 
-# Datasets y artefactos RDF pesados (viven en el repo del equipo)
-data/raw/
-data/rdf/
